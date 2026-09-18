@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -27,6 +27,7 @@
 #include <QCoreApplication>
 #include <QDebug>
 #include <QFile>
+#include <QFileInfo>
 #include <QMessageBox>
 
 #include <algorithm>
@@ -44,6 +45,7 @@
 #include "ExportFilter.h"
 #include "InstrumentTrack.h"
 #include "Keymap.h"
+#include "MainWindow.h"
 #include "NotePlayHandle.h"
 #include "MidiClip.h"
 #include "PatternEditor.h"
@@ -52,12 +54,13 @@
 #include "PianoRoll.h"
 #include "ProjectJournal.h"
 #include "ProjectNotes.h"
+#include "RuntimeLog.h"
 #include "Scale.h"
 #include "SongEditor.h"
 #include "PeakController.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 tick_t TimePos::s_ticksPerBar = DefaultTicksPerBar;
@@ -88,6 +91,8 @@ Song::Song() :
 	m_savingProject( false ),
 	m_loadingProject( false ),
 	m_isCancelled( false ),
+	m_lastRequestedProjectFile(),
+	m_lastProjectLoadRequest(),
 	m_playMode( PlayMode::None ),
 	m_length( 0 ),
 	m_midiClipToPlay( nullptr ),
@@ -112,7 +117,7 @@ Song::Song() :
 /*	connect( &m_masterPitchModel, SIGNAL(dataChanged()),
 			this, SLOT(masterPitchChanged()));*/
 
-	qRegisterMetaType<lmms::Note>( "lmms::Note" );
+	qRegisterMetaType<HexStudio::Note>( "HexStudio::Note" );
 	setType( Type::Song );
 
 	for (auto& scale : m_scales) {scale = std::make_shared<Scale>();}
@@ -1005,9 +1010,45 @@ void Song::createNewProjectFromTemplate( const QString & templ )
 
 
 // load given song
+void Song::loadProjectOnce( const QString & fileName )
+{
+	if (fileName.isEmpty())
+	{
+		return;
+	}
+
+	const auto requestedFile = QFileInfo(fileName).absoluteFilePath();
+	const auto currentFile = projectFileName().isEmpty()
+		? QString()
+		: QFileInfo(projectFileName()).absoluteFilePath();
+
+	if (m_loadingProject || requestedFile == currentFile)
+	{
+		return;
+	}
+
+	if (m_lastRequestedProjectFile == requestedFile &&
+		m_lastProjectLoadRequest.isValid() &&
+		m_lastProjectLoadRequest.elapsed() < 2000)
+	{
+		return;
+	}
+
+	m_lastRequestedProjectFile = requestedFile;
+	m_lastProjectLoadRequest.restart();
+
+	loadProject(fileName);
+}
+
+
+
+
 void Song::loadProject( const QString & fileName )
 {
 	using gui::getGUI;
+
+	const QString requestedFile = QFileInfo(fileName).absoluteFilePath();
+	RuntimeLog::info(QStringLiteral("PROJECT_OPEN_BEGIN"), requestedFile);
 
 	QDomNode node;
 
@@ -1052,11 +1093,13 @@ void Song::loadProject( const QString & fileName )
 
 	if (cantLoadProject)
 	{
+		RuntimeLog::error(QStringLiteral("PROJECT_OPEN_FAILED"), requestedFile);
 		if( m_loadOnLaunch )
 		{
 			createNewProject();
 		}
 		setProjectFileName(m_oldFileName);
+		m_loadingProject = false;
 		return;
 	}
 
@@ -1076,7 +1119,7 @@ void Song::loadProject( const QString & fileName )
 
 	getTimeline(PlayMode::Song).setLoopEnabled(false);
 
-	//Backward compatibility for LMMS <= 0.4.15
+	//Backward compatibility for HexStudio <= 0.4.15
 	PeakController::initGetControllerBySetting();
 
 	// Load mixer first to be able to set the correct range for mixer channels
@@ -1186,6 +1229,7 @@ void Song::loadProject( const QString & fileName )
 
 	if( isCancelled() )
 	{
+		RuntimeLog::warning(QStringLiteral("PROJECT_OPEN_CANCELLED"), requestedFile);
 		m_isCancelled = false;
 		createNewProject();
 		return;
@@ -1193,6 +1237,7 @@ void Song::loadProject( const QString & fileName )
 
 	if ( hasErrors())
 	{
+		RuntimeLog::error(QStringLiteral("PROJECT_OPEN_WITH_ERRORS"), errorSummary());
 		if ( getGUI() != nullptr )
 		{
 			QMessageBox::warning( nullptr, tr("HexStudio Error report"), errorSummary(),
@@ -1208,6 +1253,11 @@ void Song::loadProject( const QString & fileName )
 	updateLength();
 	setModified(false);
 	m_loadOnLaunch = false;
+	if (getGUI() != nullptr)
+	{
+		getGUI()->mainWindow()->normalizeProjectWindowStack();
+	}
+	RuntimeLog::info(QStringLiteral("PROJECT_OPEN_END"), requestedFile);
 }
 
 
@@ -1541,4 +1591,4 @@ void Song::setKeymap(unsigned int index, std::shared_ptr<Keymap> newMap)
 	emit keymapListChanged(index);
 	Engine::audioEngine()->doneChangeInModel();
 }
-} // namespace lmms
+} // namespace HexStudio

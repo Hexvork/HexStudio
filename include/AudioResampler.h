@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2025 saker <sakertooth@gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -29,7 +29,7 @@
 #include "AudioBufferView.h"
 #include "lmms_export.h"
 
-namespace lmms {
+namespace HexStudio {
 
 /**
  * @class AudioResampler
@@ -123,6 +123,6 @@ private:
 	int m_error = 0;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_AUDIO_RESAMPLER_H

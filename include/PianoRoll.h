@@ -5,7 +5,7 @@
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2008 Andrew Kelley <superjoe30/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -45,7 +45,7 @@ class QScrollBar;
 class QMenu;
 class QToolButton;
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -208,8 +208,8 @@ protected slots:
 	bool toggleStepRecording();
 	void stop();
 
-	void startRecordNote( const lmms::Note & n );
-	void finishRecordNote( const lmms::Note & n );
+	void startRecordNote( const HexStudio::Note & n );
+	void finishRecordNote( const HexStudio::Note & n );
 
 	void horScrolled( int new_pos );
 	void verScrolled( int new_pos );
@@ -223,7 +223,7 @@ protected slots:
 
 	void updatePosition();
 	void updatePositionAccompany();
-	void updatePositionStepRecording(const lmms::TimePos & t );
+	void updatePositionStepRecording(const HexStudio::TimePos & t );
 
 	void zoomingChanged();
 	void zoomingYChanged();
@@ -237,7 +237,7 @@ protected slots:
 	void changeNoteEditMode( int i );
 	void markSemiTone(SemiToneMarkerAction i, bool fromMenu = true);
 
-	void hideMidiClip( lmms::MidiClip* clip );
+	void hideMidiClip( HexStudio::MidiClip* clip );
 
 	void selectRegionFromPixels( int xStart, int xEnd );
 
@@ -632,6 +632,6 @@ private:
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_GUI_PIANO_ROLL_H

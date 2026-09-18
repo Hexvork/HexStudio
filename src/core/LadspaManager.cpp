@@ -5,7 +5,7 @@
  * Copyright (c) 2005-2008 Danny McRae <khjklujn@netscape.net>
  * Copyright (c) 2011-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -39,7 +39,7 @@
 #include "lmms_constants.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -530,7 +530,7 @@ bool LadspaManager::isEnum( const ladspa_key_t & _plugin, uint32_t _port )
 	{
 		LADSPA_PortRangeHintDescriptor hintDescriptor =
 			desc->PortRangeHints[_port].HintDescriptor;
-		// This is an LMMS extension to ladspa
+		// This is an HexStudio extension to ladspa
 		return LADSPA_IS_HINT_INTEGER(hintDescriptor) && LADSPA_IS_HINT_TOGGLED(hintDescriptor);
 	}
 
@@ -704,4 +704,4 @@ bool LadspaManager::cleanup( const ladspa_key_t & _plugin,
 }
 
 
-} // namespace lmms
+} // namespace HexStudio

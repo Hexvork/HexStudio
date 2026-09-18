@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2025 saker <sakertooth@gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -30,7 +30,7 @@
 #include <QString>
 #include <future>
 
-namespace lmms::gui {
+namespace HexStudio::gui {
 //! The `FileSearchJob` class allows for searching for files on the filesystem.
 //! Searching occurs on a background thread, and results are emitted as a Qt slot back to the user.
 class FileSearchJob : public QObject
@@ -77,6 +77,6 @@ private:
 	std::future<void> m_task;
 	std::atomic_flag m_stop = ATOMIC_FLAG_INIT;
 };
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_FILE_SEARCH_JOB_H

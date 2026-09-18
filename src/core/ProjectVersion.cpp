@@ -5,7 +5,7 @@
  * Copyright (c) 2008 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2015 Tres Finocchiaro <tres.finocchiaro/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,7 +28,7 @@
 #include "ProjectVersion.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -139,4 +139,4 @@ int ProjectVersion::compare(ProjectVersion v1, ProjectVersion v2)
 }
 
 
-} // namespace lmms
+} // namespace HexStudio

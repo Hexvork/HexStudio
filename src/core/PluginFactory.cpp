@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2015 Lukas W <lukaswhl/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -41,7 +41,7 @@ qint64 qHash(const QFileInfo& fi)
 	return qHash(fi.absoluteFilePath());
 }
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -69,17 +69,17 @@ void PluginFactory::setupSearchPaths()
 		}
 	};
 
-	// We're either running LMMS installed on an Unixoid or we're running a
+	// We're either running HexStudio installed on an Unixoid or we're running a
 	// portable version like we do on Windows.
 	// We want to find our plugins in both cases:
 	//  (a) Installed (Unix):
-	//      e.g. binary at /usr/bin/lmms - plugin dir at /usr/lib/lmms/
+	//      e.g. binary at /usr/bin/HexStudio - plugin dir at /usr/lib/HexStudio/
 	//  (b) Portable:
-	//      e.g. binary at "C:/Program Files/LMMS/lmms.exe"
-	//           plugins at "C:/Program Files/LMMS/plugins/"
+	//      e.g. binary at "C:/Program Files/HexStudio/HexStudio.exe"
+	//           plugins at "C:/Program Files/HexStudio/plugins/"
 
 #ifndef LMMS_BUILD_WIN32
-	addRelativeIfExists("../lib/lmms"); // Installed
+	addRelativeIfExists("../lib/HexStudio"); // Installed
 #endif
 	addRelativeIfExists("plugins"); // Portable
 #ifdef PLUGIN_DIR // We may also have received a relative directory via a define
@@ -305,4 +305,4 @@ QString PluginFactory::PluginInfo::name() const
 }
 
 
-} // namespace lmms
+} // namespace HexStudio

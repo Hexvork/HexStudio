@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2008 Csaba Hruska <csaba.hruska/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -38,7 +38,7 @@
 #include "AudioDevice.h"
 #include "AudioDeviceSetupWidget.h"
 
-namespace lmms {
+namespace HexStudio {
 
 namespace detail {
 class PortAudioInitializationGuard
@@ -88,9 +88,9 @@ private:
 	detail::PortAudioInitializationGuard m_initGuard;
 	PaStream* m_paStream = nullptr;
 };
-} // namespace lmms
+} // namespace HexStudio
 
-namespace lmms::gui {
+namespace HexStudio::gui {
 class AudioPortAudioSetupWidget : public AudioDeviceSetupWidget
 {
 public:
@@ -105,7 +105,7 @@ private:
 	DeviceSelectorWidget* m_inputDevice = nullptr;
 	DeviceSelectorWidget* m_outputDevice = nullptr;
 };
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_HAVE_PORTAUDIO
 

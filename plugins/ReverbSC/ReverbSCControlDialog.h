@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2017 Paul Batchelor
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,7 +28,7 @@
 #include "EffectControlDialog.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 class ReverbSCControls;
@@ -49,6 +49,6 @@ public:
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif

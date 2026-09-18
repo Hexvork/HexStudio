@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -34,7 +34,7 @@
 
 class QMenu;
 
-namespace lmms
+namespace HexStudio
 {
 
 class Track;
@@ -169,7 +169,7 @@ private:
 
 
 private slots:
-	void createClipView( lmms::Clip * clip );
+	void createClipView( HexStudio::Clip * clip );
 	void muteChanged();
 	void onTrackGripGrabbed();
 	void onTrackGripReleased();
@@ -178,6 +178,6 @@ private slots:
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_GUI_TRACK_VIEW_H

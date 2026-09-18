@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2015 Shane Ambler <develop/at/shaneware.biz>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -40,7 +40,7 @@
 #include "MidiClient.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 constexpr size_t JACK_MIDI_BUFFER_MAX = 64; /* events */
@@ -97,7 +97,7 @@ private:
 };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HAVE_JACK
 

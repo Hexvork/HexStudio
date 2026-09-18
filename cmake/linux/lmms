@@ -1,4 +1,4 @@
-?package(lmms):needs="X11" section="Apps/Sound" \
-  title="LMMS" hints="Audio" command="/usr/bin/lmms" \
-  longtitle="LMMS" \
-  icon="/usr/share/icons/hicolor/scalable/apps/lmms.svg"
+?package(HexStudio):needs="X11" section="Apps/Sound" \
+  title="HexStudio" hints="Audio" command="/usr/bin/HexStudio" \
+  longtitle="HexStudio" \
+  icon="/usr/share/icons/hicolor/scalable/apps/HexStudio.svg"

@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2009 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 
 class QMimeData;
 
-namespace lmms::Clipboard
+namespace HexStudio::Clipboard
 {
 
 	enum class MimeType
@@ -59,15 +59,15 @@ namespace lmms::Clipboard
 		switch( type )
 		{
 			case MimeType::StringPair:
-				return "application/x-lmms-stringpair";
+				return "application/x-HexStudio-stringpair";
 			break;
 			case MimeType::Default:
 			default:
-				return "application/x-lmms-clipboard";
+				return "application/x-HexStudio-clipboard";
 				break;
 		}
 	}
 
-} // namespace lmms::Clipboard
+} // namespace HexStudio::Clipboard
 
 #endif // LMMS_CLIPBOARD_H

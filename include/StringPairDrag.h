@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2005-2007 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -35,7 +35,7 @@
 
 class QPixmap;
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -53,6 +53,6 @@ public:
 } ;
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_STRING_PAIR_DRAG_H

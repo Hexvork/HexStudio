@@ -7,7 +7,7 @@
 #include "Engine.h"
 #include "Song.h"
 
-namespace lmms::PathUtil
+namespace HexStudio::PathUtil
 {
 	auto relativeBases = std::array{ Base::ProjectDir, Base::FactoryProjects, Base::FactorySample, Base::UserSample, Base::UserVST, Base::Preset,
 		Base::FactoryPresets, Base::UserLADSPA, Base::DefaultLADSPA, Base::UserSoundfont, Base::DefaultSoundfont, Base::UserGIG, Base::DefaultGIG,
@@ -233,4 +233,4 @@ namespace lmms::PathUtil
 		return basePrefix(shortestBase) + relativeOrAbsolute(absolutePath, shortestBase);
 	}
 
-} // namespace lmms::PathUtil
+} // namespace HexStudio::PathUtil

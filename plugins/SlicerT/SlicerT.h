@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2023 Daniel Kauss Serna <daniel.kauss.serna@gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 #include "Sample.h"
 #include "SlicerTView.h"
 
-namespace lmms {
+namespace HexStudio {
 
 class SlicerT : public Instrument
 {
@@ -81,5 +81,5 @@ private:
 	friend class gui::SlicerTView;
 	friend class gui::SlicerTWaveform;
 };
-} // namespace lmms
+} // namespace HexStudio
 #endif // LMMS_SLICERT_H

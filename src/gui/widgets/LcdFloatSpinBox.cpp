@@ -5,7 +5,7 @@
  * Copyright (c) 2008 Paul Giblock <pgllama/at/gmail.com>
  * Copyright (c) 2020 Martin Pavelek <he29.HS/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -46,7 +46,7 @@
 #include "MainWindow.h"
 #include "lmms_math.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -259,4 +259,4 @@ void LcdFloatSpinBox::paintEvent(QPaintEvent*)
 }
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

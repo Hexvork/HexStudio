@@ -16,7 +16,7 @@
 
 #define MAX_LAYERS 4
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -355,4 +355,4 @@ PLUGIN_EXPORT Plugin * lmms_plugin_main( Model *, void * _data )
 }
 
 
-} // namespace lmms
+} // namespace HexStudio

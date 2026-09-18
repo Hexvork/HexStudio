@@ -4,7 +4,7 @@
  * Copyright (c) 2008-2009 Paul Giblock <drfaygo/at/gmail.com>
  * Copyright (c) 2010-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -41,7 +41,7 @@
 #include "Song.h"
 #include "SubWindow.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -49,15 +49,20 @@ ControllerRackView::ControllerRackView()
 	: QWidget{}
 	, m_nextIndex{0}
 {
+	setObjectName("controllerRackView");
 	setWindowIcon( embed::getIconPixmap( "controller" ) );
 	setWindowTitle( tr( "Controller Rack" ) );
 
 	m_scrollArea = new QScrollArea( this );
+	m_scrollArea->setObjectName("controllerRackScrollArea");
 	m_scrollArea->setPalette( QApplication::palette( m_scrollArea ) );
 	m_scrollArea->setHorizontalScrollBarPolicy( Qt::ScrollBarAlwaysOff );
 
 	auto scrollAreaWidget = new QWidget(m_scrollArea);
+	scrollAreaWidget->setObjectName("controllerRackContents");
 	m_scrollAreaLayout = new QVBoxLayout( scrollAreaWidget );
+	m_scrollAreaLayout->setContentsMargins(8, 8, 8, 8);
+	m_scrollAreaLayout->setSpacing(8);
 	m_scrollAreaLayout->addStretch();
 	scrollAreaWidget->setLayout( m_scrollAreaLayout );
 
@@ -65,6 +70,7 @@ ControllerRackView::ControllerRackView()
 	m_scrollArea->setWidgetResizable( true );
 
 	m_addButton = new QPushButton( this );
+	m_addButton->setObjectName("addControllerButton");
 	m_addButton->setText( tr( "Add" ) );
 
 	connect( m_addButton, SIGNAL(clicked()),
@@ -75,22 +81,22 @@ ControllerRackView::ControllerRackView()
 	connect(song, &Song::controllerRemoved, this, &ControllerRackView::removeController);
 
 	auto layout = new QVBoxLayout();
+	layout->setContentsMargins(8, 8, 8, 8);
+	layout->setSpacing(8);
 	layout->addWidget( m_scrollArea );
 	layout->addWidget( m_addButton );
 	this->setLayout( layout );
 
-	SubWindow* subWin = getGUI()->mainWindow()->addWindowedWidget(this);
-
 	setFixedWidth(350);
 	setMinimumHeight(200);
 
-	// No maximize button
-	Qt::WindowFlags flags = subWin->windowFlags();
-	flags &= ~Qt::WindowMaximizeButtonHint;
-	subWin->setWindowFlags( flags );
-	
-	subWin->setAttribute( Qt::WA_DeleteOnClose, false );
-	subWin->move( 680, 310 );
+	setWindowFlags(Qt::Window
+		| Qt::WindowCloseButtonHint
+		| Qt::WindowMinimizeButtonHint
+		| Qt::WindowMaximizeButtonHint);
+	setAttribute( Qt::WA_DeleteOnClose, false );
+	move( 680, 310 );
+	hide();
 }
 
 
@@ -229,4 +235,4 @@ void ControllerRackView::addController()
 	setFocus();
 }
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

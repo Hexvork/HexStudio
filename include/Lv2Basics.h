@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2018-2024 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -34,7 +34,7 @@
 #include <QString>
 #include <string>
 
-namespace lmms
+namespace HexStudio
 {
 
 template<class T>
@@ -78,7 +78,7 @@ QString qStringFromPortName(const LilvPlugin* plug, const LilvPort* port);
 //! Return port name as std::string, everything will be freed automatically
 std::string stdStringFromPortName(const LilvPlugin* plug, const LilvPort* port);
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HAVE_LV2
 

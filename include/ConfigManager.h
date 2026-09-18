@@ -1,9 +1,9 @@
 /*
- * ConfigManager.h - class ConfigManager, a class for managing LMMS-configuration
+ * ConfigManager.h - class ConfigManager, a class for managing HexStudio-configuration
  *
  * Copyright (c) 2005-2008 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * 
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -36,7 +36,7 @@
 #include "lmms_export.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -47,7 +47,7 @@ const QString SAMPLES_PATH = "samples/";
 const QString GIG_PATH = "samples/gig/";
 const QString SF2_PATH = "samples/soundfonts/";
 const QString LADSPA_PATH ="plugins/ladspa/";
-const QString DEFAULT_THEME_PATH = "themes/default/";
+const QString DEFAULT_THEME_PATH = "themes/fluent-dark/";
 const QString TRACK_ICON_PATH = "track_icons/";
 const QString LOCALE_PATH = "locale/";
 const QString PORTABLE_MODE_FILE = "/portable_mode.txt";
@@ -225,7 +225,7 @@ public:
 	}
 
 	// Used when the configversion attribute is not present in a configuration file.
-	// Returns the appropriate config file version based on the LMMS version.
+	// Returns the appropriate config file version based on the HexStudio version.
 	unsigned int legacyConfigVersion();
 
 	QString defaultVersion() const;
@@ -235,7 +235,7 @@ public:
 	static QStringList availableVstEmbedMethods();
 	QString vstEmbedMethod() const;
 
-	// Returns true if the working dir (e.g. ~/lmms) exists on disk.
+	// Returns true if the working dir (e.g. ~/HexStudio) exists on disk.
 	bool hasWorkingDir() const;
 
 	void addRecentlyOpenedProject(const QString & _file);
@@ -315,6 +315,6 @@ private:
 };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_CONFIG_MANAGER_H

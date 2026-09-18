@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2025 Lost Robot <r94231/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -30,7 +30,7 @@
 #include <cmath>
 #include <numbers>
 
-namespace lmms
+namespace HexStudio
 {
 
 extern "C"
@@ -43,7 +43,7 @@ Plugin::Descriptor PLUGIN_EXPORT frequencyshifter_plugin_descriptor =
 	"Lost Robot <r94231/at/gmail/dot/com>",
 	0x0100,
 	Plugin::Type::Effect,
-	new PixmapLoader("lmms-plugin-logo"),
+	new PixmapLoader("HexStudio-plugin-logo"),
 	nullptr,
 	nullptr,
 };
@@ -274,5 +274,5 @@ void FrequencyShifterEffect::updateSampleRate()
 	m_ringBuf.resize(m_ringBufSize);
 }
 
-} // namespace lmms
+} // namespace HexStudio
 

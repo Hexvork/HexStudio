@@ -4,7 +4,7 @@
  * Copyright (c) 2022 Dominic Clark <mrdomclark/at/gmail.com>
  * Copyright (c) 2025-2026 Dalton Messmer <messmer.dalton/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -45,7 +45,7 @@
 #	error "No shared memory implementation available"
 #endif
 
-namespace lmms::detail {
+namespace HexStudio::detail {
 
 namespace {
 
@@ -311,4 +311,4 @@ auto SharedMemoryData::arraySize() const noexcept -> std::size_t
 	return m_impl ? m_impl->arraySize() : 0;
 }
 
-} // namespace lmms::detail
+} // namespace HexStudio::detail

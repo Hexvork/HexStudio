@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2006-2009 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -30,7 +30,11 @@
 
 #include "ModelView.h"
 
-namespace lmms
+class QCloseEvent;
+class QHideEvent;
+class QShowEvent;
+
+namespace HexStudio
 {
 
 class EffectControls;
@@ -45,11 +49,15 @@ public:
 	~EffectControlDialog() override = default;
 
 protected:
+	void closeEvent(QCloseEvent* event) override;
+	void hideEvent(QHideEvent* event) override;
+	void showEvent(QShowEvent* event) override;
+
 	EffectControls* m_effectControls;
 };
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_GUI_EFFECT_CONTROL_DIALOG_H

@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -34,7 +34,7 @@
 #include "LmmsTypes.h"
 #include "lmms_export.h"
 
-namespace lmms {
+namespace HexStudio {
 class LMMS_EXPORT SampleBuffer
 {
 public:
@@ -93,6 +93,6 @@ private:
 	sample_rate_t m_sampleRate = Engine::audioEngine()->outputSampleRate();
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_SAMPLE_BUFFER_H

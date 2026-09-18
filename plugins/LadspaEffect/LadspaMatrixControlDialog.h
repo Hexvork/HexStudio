@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2015 Michael Gregorius <michaelgregorius/at/web[dot]de>
  *
- * This file is part of LMMS - http://lmms.io
+ * This file is part of HexStudio - http://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -34,7 +34,7 @@
 class QGridLayout;
 class QScrollArea;
 
-namespace lmms
+namespace HexStudio
 {
 
 class LadspaControls;
@@ -85,6 +85,6 @@ private:
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif

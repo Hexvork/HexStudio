@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -31,9 +31,9 @@
 
 class QLabel;
 
-namespace lmms { class InstrumentSoundShaping; }
+namespace HexStudio { class InstrumentSoundShaping; }
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 class EnvelopeAndLfoView;
@@ -74,6 +74,6 @@ private:
 };
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_INSTRUMENT_SOUND_SHAPING_VIEW_H

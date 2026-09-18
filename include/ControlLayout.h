@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2019-2019 Johannes Lorenz <j.git$$$lorenz-ho.me, $$$=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -81,7 +81,7 @@ class QLayoutItem;
 class QLineEdit;
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 /**
@@ -139,6 +139,6 @@ private:
 	static constexpr const char* s_searchBarName = "!!searchBar!!";
 };
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_CONTROL_LAYOUT_H

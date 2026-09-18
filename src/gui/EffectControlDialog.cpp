@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2006-2009 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -25,9 +25,13 @@
 
 #include "EffectControlDialog.h"
 
+#include <QCloseEvent>
+#include <QHideEvent>
+#include <QShowEvent>
+
 #include "EffectControls.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 EffectControlDialog::EffectControlDialog(EffectControls* controls)
@@ -39,4 +43,22 @@ EffectControlDialog::EffectControlDialog(EffectControls* controls)
 	setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
 }
 
-} // namespace lmms::gui
+void EffectControlDialog::closeEvent(QCloseEvent* event)
+{
+	m_effectControls->setViewVisible(false);
+	QWidget::closeEvent(event);
+}
+
+void EffectControlDialog::hideEvent(QHideEvent* event)
+{
+	m_effectControls->setViewVisible(false);
+	QWidget::hideEvent(event);
+}
+
+void EffectControlDialog::showEvent(QShowEvent* event)
+{
+	m_effectControls->setViewVisible(true);
+	QWidget::showEvent(event);
+}
+
+} // namespace HexStudio::gui

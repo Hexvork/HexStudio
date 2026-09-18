@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2022 saker <sakertooth@gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -53,7 +53,7 @@
 #include "SendButtonIndicator.h"
 #include "Song.h"
 
-namespace lmms::gui {
+namespace HexStudio::gui {
 MixerChannelView::MixerChannelView(QWidget* parent, MixerView* mixerView, int channelIndex)
 	: QWidget(parent)
 	, m_mixerView(mixerView)
@@ -406,4 +406,4 @@ void MixerChannelView::reset()
 	m_peakIndicator->resetPeakToMinusInf();
 }
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

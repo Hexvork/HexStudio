@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2017 Tres Finocchiaro <tres/dot/finocchiaro/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -35,19 +35,19 @@ class RelativePathsTest : public QObject
 private slots:
 	void initTestCase()
 	{
-		using namespace lmms;
+		using namespace HexStudio;
 		Engine::init(true);
 	}
 
 	void cleanupTestCase()
 	{
-		using namespace lmms;
+		using namespace HexStudio;
 		Engine::destroy();
 	}
 
 	void PathUtilComparisonTests()
 	{
-		using namespace lmms;
+		using namespace HexStudio;
 
 		QFileInfo fi(ConfigManager::inst()->factorySamplesDir() + "/drums/bassdrum01.ogg");
 		QVERIFY(fi.exists());

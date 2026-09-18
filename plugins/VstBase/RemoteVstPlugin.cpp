@@ -1,9 +1,9 @@
 /*
- * RemoteVstPlugin.cpp - LMMS VST Support Layer (RemotePlugin client)
+ * RemoteVstPlugin.cpp - HexStudio VST Support Layer (RemotePlugin client)
  *
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * Code partly taken from (X)FST:
  * 		Copyright (c) 2004 Paul Davis
@@ -121,19 +121,19 @@ struct ERect
 
 using namespace std;
 
-static lmms::VstHostLanguage hlang = lmms::VstHostLanguage::English;
+static HexStudio::VstHostLanguage hlang = HexStudio::VstHostLanguage::English;
 
 static bool EMBED = false;
 static bool EMBED_X11 = false;
 static bool EMBED_WIN32 = false;
 static bool HEADLESS = false;
 
-namespace lmms
+namespace HexStudio
 {
 class RemoteVstPlugin;
 }
 
-lmms::RemoteVstPlugin * __plugin = nullptr;
+HexStudio::RemoteVstPlugin * __plugin = nullptr;
 
 #ifndef NATIVE_LINUX_VST
 HWND __MessageHwnd = nullptr;
@@ -142,7 +142,7 @@ DWORD __processingThreadId = 0;
 pthread_t __processingThreadId = 0;
 #endif
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -1805,8 +1805,8 @@ int RemoteVstPlugin::updateInOutCount()
 /* TODO:
  * - complete audioMasterGetTime-handling (bars etc.)
  * - implement audioMasterProcessEvents
- * - audioMasterGetVendorVersion: return LMMS-version (config.h!)
- * - audioMasterGetDirectory: return either VST-plugin-dir or LMMS-workingdir
+ * - audioMasterGetVendorVersion: return HexStudio-version (config.h!)
+ * - audioMasterGetDirectory: return either VST-plugin-dir or HexStudio-workingdir
  * - audioMasterOpenFileSelector: show QFileDialog?
  */
 intptr_t RemoteVstPlugin::hostCallback( AEffect * _effect, int32_t _opcode,
@@ -2128,7 +2128,7 @@ intptr_t RemoteVstPlugin::hostCallback( AEffect * _effect, int32_t _opcode,
 			SHOW_CALLBACK( "amc: audioMasterGetProductString\n" );
 			// fills <ptr> with a string with product name
 			// (max 64 char)
-			std::strcpy(p, "LMMS VST Support Layer (LVSL)");
+			std::strcpy(p, "HexStudio VST Support Layer (LVSL)");
 			return 1;
 
 		case audioMasterGetVendorVersion:
@@ -2472,12 +2472,12 @@ LRESULT CALLBACK RemoteVstPlugin::wndProc( HWND hwnd, UINT uMsg,
 
 #endif // NATIVE_LINUX_VST
 
-} // namespace lmms
+} // namespace HexStudio
 
 
 int main( int _argc, char * * _argv )
 {
-	using lmms::RemoteVstPlugin;
+	using HexStudio::RemoteVstPlugin;
 
 #ifdef SYNC_WITH_SHM_FIFO
 	if( _argc < 4 )
@@ -2490,7 +2490,7 @@ int main( int _argc, char * * _argv )
 	}
 
 #ifndef LMMS_BUILD_WIN32
-	const auto pollParentThread = lmms::PollParentThread{};
+	const auto pollParentThread = HexStudio::PollParentThread{};
 #endif
 
 #ifndef NATIVE_LINUX_VST

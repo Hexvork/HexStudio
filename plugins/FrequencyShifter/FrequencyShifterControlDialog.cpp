@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2025 Lost Robot <r94231/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -34,7 +34,7 @@
 #include "MainWindow.h"
 #include "PixmapButton.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 static inline void setupKnobGeometry(Knob* k, int w, int h)
@@ -255,5 +255,5 @@ FrequencyShifterHelpView::FrequencyShifterHelpView() :
 	parentWidget()->setWindowFlags(flags);
 }
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 

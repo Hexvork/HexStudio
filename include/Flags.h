@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2023 Dominic Clark
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -27,12 +27,12 @@
 
 #include <type_traits>
 
-namespace lmms {
+namespace HexStudio {
 
 template<typename T>
 class Flags
 {
-	static_assert(std::is_enum_v<T>, "lmms::Flags can only be used with enum types");
+	static_assert(std::is_enum_v<T>, "HexStudio::Flags can only be used with enum types");
 
 public:
 	using EnumType = T;
@@ -75,8 +75,8 @@ private:
 };
 
 #define LMMS_DECLARE_OPERATORS_FOR_FLAGS(type) \
-constexpr inline auto operator|(type l, type r) -> ::lmms::Flags<type> { return ::lmms::Flags{l} | ::lmms::Flags{r}; }
+constexpr inline auto operator|(type l, type r) -> ::HexStudio::Flags<type> { return ::HexStudio::Flags{l} | ::HexStudio::Flags{r}; }
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_FLAGS_H

@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2025-2026 Keratin
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -26,7 +26,7 @@
 
 #include "EffectControls.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 class Oscilloscope;
@@ -64,6 +64,6 @@ private:
 	friend class Oscilloscope;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_OSCILLOSCOPE_CONTROLS_H

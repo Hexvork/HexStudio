@@ -23,8 +23,8 @@ enable_policy_if_exists(CMP0141) # MSVC debug information format flags are selec
 PROJECT(HexStudio)
 
 SET(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake/modules" ${CMAKE_MODULE_PATH})
-SET(LMMS_BINARY_DIR ${CMAKE_BINARY_DIR} CACHE INTERNAL "LMMS binary directory")
-SET(LMMS_SOURCE_DIR ${CMAKE_SOURCE_DIR} CACHE INTERNAL "LMMS source directory")
+SET(LMMS_BINARY_DIR ${CMAKE_BINARY_DIR} CACHE INTERNAL "HexStudio binary directory")
+SET(LMMS_SOURCE_DIR ${CMAKE_SOURCE_DIR} CACHE INTERNAL "HexStudio source directory")
 
 # Import of windows.h breaks min()/max()
 ADD_DEFINITIONS(-DNOMINMAX)
@@ -47,17 +47,17 @@ include(StaticDependencies)
 
 STRING(TOUPPER          "${CMAKE_PROJECT_NAME}" PROJECT_NAME_UCASE)
 
-SET(PROJECT_YEAR 2026)
+STRING(TIMESTAMP PROJECT_YEAR "%Y")
 
-SET(PROJECT_AUTHOR      "HexStudio Developers")
-SET(PROJECT_URL         "https://github.com/Hexvork/lmms")
+SET(PROJECT_AUTHOR      "Hexvork")
+SET(PROJECT_URL         "https://github.com/Hexvork/HexStudio")
 SET(PROJECT_EMAIL       "i@hexvork.com")
-SET(PROJECT_DESCRIPTION "${PROJECT_NAME_UCASE} - Free music production software")
-SET(PROJECT_COPYRIGHT   "2008-${PROJECT_YEAR} ${PROJECT_AUTHOR}")
+SET(PROJECT_DESCRIPTION "${CMAKE_PROJECT_NAME} - Free music production software")
+SET(PROJECT_COPYRIGHT   "2026-${PROJECT_YEAR} ${PROJECT_AUTHOR}")
 SET(VERSION_MAJOR       "1")
-SET(VERSION_MINOR       "3")
+SET(VERSION_MINOR       "0")
 SET(VERSION_RELEASE     "0")
-SET(VERSION_STAGE       "alpha")
+SET(VERSION_STAGE       "")
 SET(VERSION_BUILD       "")
 SET(VERSION             "${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_RELEASE}")
 IF(VERSION_STAGE)
@@ -104,7 +104,7 @@ option(WANT_DEBUG_TSAN	"Enable ThreadSanitizer" OFF)
 option(WANT_DEBUG_MSAN	"Enable MemorySanitizer" OFF)
 option(WANT_DEBUG_UBSAN	"Enable UndefinedBehaviorSanitizer" OFF)
 option(WANT_DEBUG_GPROF	"Enable gprof profiler" OFF)
-OPTION(BUNDLE_QT_TRANSLATIONS	"Install Qt translation files for LMMS" OFF)
+OPTION(BUNDLE_QT_TRANSLATIONS	"Install Qt translation files for HexStudio" OFF)
 option(WANT_DEBUG_CPACK "Show detailed logs for packaging commands" OFF)
 option(WANT_CPACK_TARBALL "Request CPack to create a tarball instead of an installer" OFF)
 option(WANT_QT6 "Build with experimental Qt6 support" OFF)
@@ -153,19 +153,19 @@ ENDIF(LMMS_BUILD_WIN32)
 
 IF(LMMS_BUILD_OPENBSD)
 	# “don't link deprecated ossaudio on OpenBSD”
-	# https://cvsweb.openbsd.org/checkout/ports/audio/lmms/patches/patch-CMakeLists_txt?rev=1.3
+	# https://cvsweb.openbsd.org/checkout/ports/audio/HexStudio/patches/patch-CMakeLists_txt?rev=1.3
 	SET(WANT_OSS OFF)
 	SET(STATUS_OSS "<not supported on this platform>")
-	# LMMS finds SDL and compiles fine with it enabled, but it doesn't
+	# HexStudio finds SDL and compiles fine with it enabled, but it doesn't
 	# appear as an option when choosing an audio backend in settings for
 	# some reason. This might be fixable, but the OpenBSD ports
 	# maintainers have also explicitly disabled SDL since 2010-10-28.
-	# https://cvsweb.openbsd.org/checkout/ports/audio/lmms/Makefile?rev=1.1
+	# https://cvsweb.openbsd.org/checkout/ports/audio/HexStudio/Makefile?rev=1.1
 	SET(WANT_SDL OFF)
 	SET(STATUS_SDL "<not supported on this platform>")
 	# “explicitly disable pulseaudio in these ports so they won't pick
 	# it up when it becomes available.”
-	# https://cvsweb.openbsd.org/checkout/ports/audio/lmms/Makefile?rev=1.5
+	# https://cvsweb.openbsd.org/checkout/ports/audio/HexStudio/Makefile?rev=1.5
 	SET(WANT_PULSEAUDIO OFF)
 	SET(STATUS_PULSEAUDIO "<not supported on this platform>")
 	# OpenBSD does not and never will have WINE, which is necessary for
@@ -264,7 +264,7 @@ IF(SNDFILE_FOUND)
 		SET(LMMS_HAVE_SNDFILE_MP3 FALSE)
 	ENDIF()
 ELSE()
-	MESSAGE(FATAL_ERROR "LMMS requires libsndfile1 and libsndfile1-dev >= 1.0.18 - please install, remove CMakeCache.txt and try again!")
+	MESSAGE(FATAL_ERROR "HexStudio requires libsndfile1 and libsndfile1-dev >= 1.0.18 - please install, remove CMakeCache.txt and try again!")
 ENDIF()
 # check if we can use SFC_SET_COMPRESSION_LEVEL
 INCLUDE(CheckCXXSourceCompiles)
@@ -710,7 +710,7 @@ IF(GIT_FOUND AND NOT CONTRIBUTORS)
 		TIMEOUT 1)
 ENDIF()
 
-# we somehow have to make LMMS-binary depend on MOC-files
+# we somehow have to make HexStudio-binary depend on MOC-files
 ADD_FILE_DEPENDENCIES("${CMAKE_BINARY_DIR}/lmmsconfig.h")
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang" AND NOT WIN32)
@@ -780,17 +780,17 @@ ADD_SUBDIRECTORY(cmake/install)
 IF(WANT_MANPAGE)
 FIND_PACKAGE(UnixCommands)
 IF(GZIP)
-	ADD_CUSTOM_COMMAND(OUTPUT "${CMAKE_BINARY_DIR}/lmms.1.gz"
-					COMMAND ${GZIP} -c ${CMAKE_SOURCE_DIR}/doc/lmms.1 > ${CMAKE_BINARY_DIR}/lmms.1.gz
-					DEPENDS "${CMAKE_SOURCE_DIR}/doc/lmms.1"
-					COMMENT "Generating lmms.1.gz"
+	ADD_CUSTOM_COMMAND(OUTPUT "${CMAKE_BINARY_DIR}/HexStudio.1.gz"
+					COMMAND ${GZIP} -c ${CMAKE_SOURCE_DIR}/doc/HexStudio.1 > ${CMAKE_BINARY_DIR}/HexStudio.1.gz
+					DEPENDS "${CMAKE_SOURCE_DIR}/doc/HexStudio.1"
+					COMMENT "Generating HexStudio.1.gz"
 					VERBATIM)
 
 
 	ADD_CUSTOM_TARGET(manpage ALL
-					DEPENDS "${CMAKE_BINARY_DIR}/lmms.1.gz")
+					DEPENDS "${CMAKE_BINARY_DIR}/HexStudio.1.gz")
 ELSEIF(UNIX)
-	MESSAGE(FATAL_ERROR "Can't find gzip required for generating lmms.1.gz")
+	MESSAGE(FATAL_ERROR "Can't find gzip required for generating HexStudio.1.gz")
 ENDIF()
 ENDIF()
 
@@ -801,7 +801,7 @@ IF(LMMS_BUILD_LINUX)
 		"${CMAKE_BINARY_DIR}/lmmsconfig.h"
 		"${CMAKE_BINARY_DIR}/lmmsversion.h"
 		"${CMAKE_SOURCE_DIR}/src/gui/embed.cpp"
-		DESTINATION "include/lmms/")
+		DESTINATION "include/HexStudio/")
 ENDIF(LMMS_BUILD_LINUX)
 
 #
@@ -809,12 +809,12 @@ ENDIF(LMMS_BUILD_LINUX)
 #
 ADD_CUSTOM_TARGET(distclean
 			COMMAND make clean
-			COMMAND rm -rf `find -name cmake_install.cmake` `find -name Makefile` `find -type d -name CMakeFiles` CMakeCache.txt lmmsconfig.h lmms.1.gz)
+			COMMAND rm -rf `find -name cmake_install.cmake` `find -name Makefile` `find -type d -name CMakeFiles` CMakeCache.txt lmmsconfig.h HexStudio.1.gz)
 
 #
 # add tarball-target
 #
-SET(TMP "lmms-${VERSION}")
+SET(TMP "HexStudio-${VERSION}")
 ADD_CUSTOM_TARGET(dist
 			COMMAND make clean
 			COMMAND rm -rf "${TMP}"
@@ -822,7 +822,7 @@ ADD_CUSTOM_TARGET(dist
 			COMMAND cp CMakeLists.txt LICENSE.txt INSTALL.txt README.md "${TMP}"
 			COMMAND cp -r buildtools cmake data doc include plugins src "${TMP}"
 			COMMAND rm -rf `find "${TMP}" -name cmake_install.cmake` `find "${TMP}" -name Makefile` `find "${TMP}" -type d -name CMakeFiles` "${TMP}/CMakeCache.txt"
-			COMMAND tar cjf lmms-${VERSION}-src.tar.bz2 "${TMP}"
+			COMMAND tar cjf HexStudio-${VERSION}-src.tar.bz2 "${TMP}"
 			COMMAND rm -rf "${TMP}")
 
 

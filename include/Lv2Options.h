@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2020-2020 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -41,7 +41,7 @@
 #include "Lv2Manager.h"
 #include "Lv2UridCache.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 /**
@@ -61,7 +61,7 @@ namespace lmms
 class Lv2Options
 {
 public:
-	//! Return if an option is supported by LMMS
+	//! Return if an option is supported by HexStudio
 	static bool isOptionSupported(LV2_URID key);
 	//! Mark option as supported
 	static void supportOption(LV2_URID key);
@@ -105,7 +105,7 @@ private:
 };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HAVE_LV2
 

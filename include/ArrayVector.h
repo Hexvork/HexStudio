@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2023 Dominic Clark
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -35,7 +35,7 @@
 #include <utility>
 #include <type_traits>
 
-namespace lmms {
+namespace HexStudio {
 
 /**
  * A container that stores up to a maximum of `N` elements of type `T` directly
@@ -367,6 +367,6 @@ private:
 	size_type m_size = 0;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_ARRAY_VECTOR_H

@@ -4,7 +4,7 @@
  * Copyright (c) 2006-2007 Danny McRae <khjklujn/at/users.sourceforge.net>
  * Copyright (c) 2007-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,6 +28,7 @@
 #include <QMouseEvent>
 #include <QPushButton>
 #include <QPainter>
+#include <QPainterPath>
 
 #include "EffectView.h"
 #include "DummyEffect.h"
@@ -42,7 +43,7 @@
 #include "TempoSyncKnob.h"
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 EffectView::EffectView( Effect * _model, QWidget * _parent ) :
@@ -53,6 +54,7 @@ EffectView::EffectView( Effect * _model, QWidget * _parent ) :
 	m_dragging(false)
 {
 	setFixedSize(EffectView::DEFAULT_WIDTH, EffectView::DEFAULT_HEIGHT);
+	setObjectName("effectViewCard");
 	setFocusPolicy(Qt::StrongFocus);
 
 	// Disable effects that are of type "DummyEffect"
@@ -80,6 +82,7 @@ EffectView::EffectView( Effect * _model, QWidget * _parent ) :
 	if( effect()->controls()->controlCount() > 0 )
 	{
 		auto ctls_btn = new QPushButton(tr("Controls"), this);
+		ctls_btn->setObjectName("effectControlsButton");
 		QFont f = ctls_btn->font();
 		ctls_btn->setFont(adjustedToPixelSize(f, DEFAULT_FONT_SIZE));
 		ctls_btn->setGeometry( 150, 14, 50, 20 );
@@ -87,13 +90,6 @@ EffectView::EffectView( Effect * _model, QWidget * _parent ) :
 		connect( ctls_btn, SIGNAL(clicked()),
 					this, SLOT(editControls()));
 
-		m_controlView = effect()->controls()->createView();
-		if (m_controlView)
-		{
-			m_subWindow = getGUI()->mainWindow()->addWindowedWidget(m_controlView);
-			m_subWindow->setWindowFlag(Qt::WindowMaximizeButtonHint, false);
-			m_subWindow->hide();
-		}
 	}
 
 	m_opacityEffect = new QGraphicsOpacityEffect(this);
@@ -117,7 +113,7 @@ EffectView::~EffectView()
 
 void EffectView::editControls()
 {
-	if( m_subWindow )
+	if( ensureControlWindow() )
 	{
 		if (!m_controlView->isVisible())
 		{
@@ -131,6 +127,33 @@ void EffectView::editControls()
 			effect()->controls()->setViewVisible( false );
 		}
 	}
+}
+
+
+
+
+bool EffectView::ensureControlWindow()
+{
+	if( m_subWindow )
+	{
+		return true;
+	}
+
+	if( effect()->controls()->controlCount() <= 0 )
+	{
+		return false;
+	}
+
+	m_controlView = effect()->controls()->createView();
+	if( !m_controlView )
+	{
+		return false;
+	}
+
+	m_subWindow = getGUI()->mainWindow()->addWindowedWidget(m_controlView);
+	m_subWindow->setWindowFlag(Qt::WindowMaximizeButtonHint, false);
+	m_subWindow->hide();
+	return true;
 }
 
 
@@ -220,7 +243,27 @@ void EffectView::mouseMoveEvent(QMouseEvent* event)
 void EffectView::paintEvent( QPaintEvent * )
 {
 	QPainter p( this );
-	p.drawPixmap( 0, 0, m_bg );
+	p.setRenderHint(QPainter::Antialiasing, true);
+
+	const QRectF cardRect(0.5, 0.5, width() - 1.0, height() - 1.0);
+	QPainterPath cardPath;
+	cardPath.addRoundedRect(cardRect, 10, 10);
+
+	const QColor base = palette().base().color();
+	const QColor window = palette().window().color();
+	const QColor highlight = palette().highlight().color();
+	const QColor border = highlight.lighter(window.lightness() > 128 ? 112 : 135);
+
+	p.fillPath(cardPath, base.lightness() > 245 ? window.darker(103) : base);
+	p.setPen(QPen(border, m_dragging ? 2 : 1));
+	p.drawPath(cardPath);
+
+	if (!m_bg.isNull())
+	{
+		p.setOpacity(palette().window().color().lightness() > 128 ? 0.18 : 0.22);
+		p.drawPixmap(0, 0, m_bg);
+		p.setOpacity(1.0);
+	}
 
 	QFont f = adjustedToPixelSize(font(), DEFAULT_FONT_SIZE);
 	f.setBold( true );
@@ -260,4 +303,4 @@ void EffectView::corruptStateUpdate()
 	}
 }
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

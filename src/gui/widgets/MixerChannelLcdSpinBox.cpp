@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 #include "GuiApplication.h"
 #include "TrackView.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -52,9 +52,10 @@ void MixerChannelLcdSpinBox::mouseDoubleClickEvent(QMouseEvent* event)
 
 	getGUI()->mixerView()->setCurrentMixerChannel(model()->value());
 
-	getGUI()->mixerView()->parentWidget()->show();
-	getGUI()->mixerView()->show();// show Mixer window
-	getGUI()->mixerView()->setFocus();// set focus to Mixer window
+	getGUI()->mixerView()->show();
+	getGUI()->mixerView()->raise();
+	getGUI()->mixerView()->activateWindow();
+	getGUI()->mixerView()->setFocus();
 	//engine::getMixerView()->raise();
 }
 
@@ -93,4 +94,4 @@ void MixerChannelLcdSpinBox::enterValue()
 	if (ok) { model()->setValue(newVal); }
 }
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

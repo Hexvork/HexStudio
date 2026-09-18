@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -38,7 +38,7 @@
 #include "NStateButton.h"
 #include "TextFloat.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 namespace
@@ -321,9 +321,16 @@ void TimeLineWidget::mousePressEvent(QMouseEvent* event)
 
 void TimeLineWidget::mouseMoveEvent( QMouseEvent* event )
 {
-	parentWidget()->update(); // essential for widgets that this timeline had taken their mouse move event from.
+	if (parentWidget())
+	{
+		parentWidget()->update(); // essential for widgets that this timeline had taken their mouse move event from.
+	}
 
 	const auto pos = position(event);
+	if (pos.x() < m_xOffset && m_action == Action::NoAction)
+	{
+		return;
+	}
 
 	auto timeAtCursor = getClickedTime(pos.x());
 	const auto control = event->modifiers() & Qt::ControlModifier;
@@ -332,10 +339,15 @@ void TimeLineWidget::mouseMoveEvent( QMouseEvent* event )
 	{
 		case Action::MovePositionMarker:
 			m_timeline->setTicks(timeAtCursor.getTicks());
+			Engine::getSong()->setPlayPos(timeAtCursor.getTicks(), Song::PlayMode::None);
 			if (!( Engine::getSong()->isPlaying()))
 			{
 				//Song::PlayMode::None is used when nothing is being played.
 				Engine::getSong()->getTimeline(Song::PlayMode::None).setTicks(timeAtCursor.getTicks());
+			}
+			if (parentWidget())
+			{
+				parentWidget()->update();
 			}
 			update();
 			break;
@@ -401,10 +413,14 @@ void TimeLineWidget::mouseMoveEvent( QMouseEvent* event )
 
 void TimeLineWidget::mouseReleaseEvent( QMouseEvent* event )
 {
+	Q_UNUSED(event)
 	delete m_hint;
 	m_hint = nullptr;
 	if ( m_action == Action::SelectSongClip ) { emit selectionFinished(); }
 	m_action = Action::NoAction;
+	setContextMenuPolicy(Qt::DefaultContextMenu);
+	unsetCursor();
+	update();
 }
 
 void TimeLineWidget::contextMenuEvent(QContextMenuEvent* event)
@@ -459,4 +475,4 @@ TimeLineWidget::AutoScrollState TimeLineWidget::defaultAutoScrollState()
 }
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

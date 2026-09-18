@@ -4,7 +4,7 @@
  * Copyright (c) 2008 Paul Giblock <drfaygo/at/gmail/dot/com>
  * Copyright (c) 2009-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -50,7 +50,7 @@
 #include "embed.h"
 #include "plugin_export.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -620,7 +620,7 @@ void Sf2Instrument::reloadSynth()
 
 	if (m_internalSampleRate != Engine::audioEngine()->outputSampleRate())
 	{
-		// LMMS supports a sample rate of 192 kHZ, while FluidSynth only supports up to 96 kHZ.
+		// HexStudio supports a sample rate of 192 kHZ, while FluidSynth only supports up to 96 kHZ.
 		// Because of this, the instrument is resampled using libsamplerate when necessary.
 		// This uses linear interpolation, so the instrument's interpolation is set to FLUID_INTERP_LINEAR
 		// to match. A better option might be to make the interpolation option modifiable by the user, as well as only
@@ -1240,4 +1240,4 @@ PLUGIN_EXPORT Plugin * lmms_plugin_main( Model *m, void * )
 }
 
 
-} // namespace lmms
+} // namespace HexStudio

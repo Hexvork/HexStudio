@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2017 to present Michael Gregorius <michael.gregorius.git/at/arcor[dot]de>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -34,7 +34,7 @@
 
 #include "lame/lame.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 class AudioFileMP3 : public AudioFileDevice
@@ -69,7 +69,7 @@ private:
 	lame_t m_lame;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HAVE_MP3LAME
 

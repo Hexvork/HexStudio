@@ -4,7 +4,7 @@
  * Copyright (c) 2008-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2006-2008 Danny McRae <khjklujn/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 #include "TempoSyncKnobModel.h"
 #include "ValueBuffer.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 struct port_desc_t;
@@ -131,6 +131,6 @@ private:
 } ;
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_LADSPA_CONTROL_H

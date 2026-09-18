@@ -1,5 +1,5 @@
 /*
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -30,7 +30,7 @@
 class QKeyEvent;
 class QMouseEvent;
 
-namespace lmms
+namespace HexStudio
 {
 
 class MidiClip;
@@ -144,6 +144,6 @@ class StepRecorder : public QObject
 };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_STEP_RECORDER_H

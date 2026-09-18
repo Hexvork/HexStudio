@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -27,7 +27,7 @@
 
 #include <cstdint>
 
-namespace lmms
+namespace HexStudio
 {
 
 using pitch_t = int16_t;
@@ -38,6 +38,6 @@ constexpr pitch_t MaxPitchDefault = CentsPerSemitone;
 constexpr pitch_t DefaultPitch = 0;
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_PITCH_H

@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2014 Lukas W <lukaswhl/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -29,7 +29,7 @@
 
 #include "lmms_export.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -56,6 +56,6 @@ public:
 };
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_FILE_DIALOG_H

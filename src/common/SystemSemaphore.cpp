@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2024 Dominic Clark
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -44,7 +44,7 @@
 #	error "No system semaphore implementation available"
 #endif
 
-namespace lmms {
+namespace HexStudio {
 
 namespace detail {
 
@@ -178,4 +178,4 @@ auto SystemSemaphore::operator=(SystemSemaphore&& other) noexcept -> SystemSemap
 auto SystemSemaphore::acquire() noexcept -> bool { return m_impl->acquire(); }
 auto SystemSemaphore::release() noexcept -> bool { return m_impl->release(); }
 
-} // namespace lmms
+} // namespace HexStudio

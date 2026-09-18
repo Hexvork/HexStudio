@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2026 saker <sakertooth@gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -31,7 +31,7 @@
 #include "embed.h"
 #include "plugin_export.h"
 
-namespace lmms {
+namespace HexStudio {
 
 extern "C" {
 Plugin::Descriptor PLUGIN_EXPORT taptempo_plugin_descriptor
@@ -126,4 +126,4 @@ double TapTempo::bpm() const
 	return m_bpm;
 }
 
-} // namespace lmms
+} // namespace HexStudio

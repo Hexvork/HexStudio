@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2014-2022 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -29,7 +29,7 @@
 #include "embed.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 class FloatModel;
@@ -61,6 +61,6 @@ private:
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_GUI_SEND_BUTTON_INDICATOR_H

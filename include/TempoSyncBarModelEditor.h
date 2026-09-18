@@ -5,7 +5,7 @@
  * Copyright (c) 2009-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2023 Michael Gregorius
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -33,7 +33,7 @@
 #include "BarModelEditor.h"
 #include "TempoSyncKnobModel.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 class MeterDialog;
@@ -85,6 +85,6 @@ private:
 	QPointer<MeterDialog> m_custom;
 };
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_TEMPO_SYNC_BAR_MODEL_EDITOR_H

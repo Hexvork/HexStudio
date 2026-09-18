@@ -1,9 +1,9 @@
 /*
- * SetupDialog.h - dialog for setting up LMMS
+ * SetupDialog.h - dialog for setting up HexStudio
  *
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -41,7 +41,7 @@ class QLineEdit;
 class QSlider;
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -85,7 +85,6 @@ private slots:
 	void toggleMMPZ(bool enabled);
 	void toggleDisableBackup(bool enabled);
 	void toggleOpenLastProject(bool enabled);
-	void detachBehaviorChanged();
 	void loopMarkerModeChanged();
 	void setLanguage(int lang);
 
@@ -149,8 +148,6 @@ private:
 	bool m_MMPZ;
 	bool m_disableBackup;
 	bool m_openLastProject;
-	QString m_detachBehavior;
-	QComboBox* m_detachBehaviorComboBox;
 	QString m_loopMarkerMode;
 	QComboBox* m_loopMarkerComboBox;
 	QString m_autoScroll;
@@ -212,7 +209,7 @@ private:
 
 	QLineEdit * m_workingDirLineEdit;
 	QLineEdit * m_vstDirLineEdit;
-	QLineEdit * m_themeDirLineEdit;
+	QLineEdit * m_themeDirLineEdit = nullptr;
 	QLineEdit * m_ladspaDirLineEdit;
 	QLineEdit * m_gigDirLineEdit;
 	QLineEdit * m_sf2DirLineEdit;
@@ -225,6 +222,6 @@ private:
 };
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_SETUP_DIALOG_H

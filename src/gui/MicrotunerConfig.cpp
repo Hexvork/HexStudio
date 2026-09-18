@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2020 Martin Pavelek <he29.HS/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -50,7 +50,7 @@
 #include "Song.h"
 #include "SubWindow.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -531,7 +531,7 @@ bool MicrotunerConfig::loadKeymapFromFile()
 		QString line = stream.readLine();
 		if (line != "" && line[0] == '!')
 		{
-			if (line.length() > 1 && line[1] == '!' && i == -7)		// LMMS extension: double "!" occurring before any
+			if (line.length() > 1 && line[1] == '!' && i == -7)		// HexStudio extension: double "!" occurring before any
 			{														// value is loaded marks a description field.
 				m_keymapNameEdit->setText(line.mid(2));
 			}
@@ -651,4 +651,4 @@ void MicrotunerConfig::loadSettings(const QDomElement &element)
 }
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

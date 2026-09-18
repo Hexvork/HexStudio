@@ -1,9 +1,9 @@
 /*
- * TabWidget.h - LMMS-tabwidget
+ * TabWidget.h - HexStudio-tabwidget
  *
  * Copyright (c) 2005-2008 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,7 +28,7 @@
 #include <QWidget>
 #include <QMap>
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 const int TEXT_TAB_HEIGHT = 14;
@@ -113,6 +113,6 @@ private:
 } ;
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_TAB_WIDGET_H

@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 class QLabel;
 class QScrollBar;
 
-namespace lmms
+namespace HexStudio
 {
 
 class IntModel;
@@ -83,7 +83,7 @@ public slots:
 	void stopSelectRegion();
 	void updateRubberband();
 
-	void setEditMode( lmms::gui::SongEditor::EditMode mode );
+	void setEditMode( HexStudio::gui::SongEditor::EditMode mode );
 	void setEditModeDraw();
 	void setEditModeKnife();
 	void setEditModeSelect();
@@ -226,6 +226,6 @@ private:
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_GUI_SONG_EDITOR_H

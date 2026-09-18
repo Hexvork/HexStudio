@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -35,7 +35,7 @@
 #include "LmmsTypes.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 class AudioFileProcessor : public Instrument
@@ -90,7 +90,7 @@ private slots:
 
 
 signals:
-	void isPlaying( lmms::f_cnt_t _current_frame );
+	void isPlaying( HexStudio::f_cnt_t _current_frame );
 	void sampleUpdated();
 
 private:
@@ -109,6 +109,6 @@ private:
 	bool m_nextPlayBackwards;
 } ;
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_AUDIO_FILE_PROCESSOR_H

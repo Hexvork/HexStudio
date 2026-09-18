@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2023 Dominic Clark
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -31,7 +31,7 @@
 #include "JournallingObject.h"
 #include "TimePos.h"
 
-namespace lmms {
+namespace HexStudio {
 
 class Timeline : public QObject, public JournallingObject
 {
@@ -92,7 +92,7 @@ public:
 
 signals:
 	void loopEnabledChanged(bool enabled);
-	void stopBehaviourChanged(lmms::Timeline::StopBehaviour behaviour);
+	void stopBehaviourChanged(HexStudio::Timeline::StopBehaviour behaviour);
 	void positionChanged();
 	void positionJumped();
 
@@ -114,6 +114,6 @@ private:
 	TimePos m_playStartPosition = TimePos{-1};
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_TIMELINE_H

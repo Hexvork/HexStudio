@@ -1,9 +1,9 @@
 /*
  * TextFloat.h - class textFloat, a floating text-label
  *
- * Copyright (c) 2023 LMMS team
+ * Copyright (c) 2023 HexStudio team
 *
-* This file is part of LMMS - https://lmms.io
+* This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 class QLabel;
 class QTimer;
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 class LMMS_EXPORT SimpleTextFloat : public QWidget
@@ -74,6 +74,6 @@ private:
 	const QObject* m_source = nullptr;
 };
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_SIMPLE_TEXT_FLOAT_H

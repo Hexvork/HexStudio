@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2022-2022 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -37,7 +37,7 @@
 
 #include <system_error>
 
-namespace lmms {
+namespace HexStudio {
 
 #ifdef LMMS_BUILD_APPLE
 Semaphore::Semaphore(unsigned val)
@@ -139,5 +139,5 @@ bool Semaphore::tryWait()
 
 #endif
 
-} // namespace lmms
+} // namespace HexStudio
 

@@ -4,7 +4,7 @@
  * Copyright (c) 2024 Khoi Dau <casboi86@gmail.com>
  * Copyright (c) 2024 Sotonye Atemie <sakertooth@gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -36,7 +36,7 @@
 
 class QPainter;
 
-namespace lmms {
+namespace HexStudio {
 
 class Sample;
 
@@ -141,6 +141,6 @@ private:
 	inline static std::unordered_map<SampleThumbnailEntry, std::shared_ptr<ThumbnailCache>, Hash> s_sampleThumbnailCacheMap;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_SAMPLE_THUMBNAIL_H

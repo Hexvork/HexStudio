@@ -5,7 +5,7 @@
  * Copyright (c) 2008-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2006-2008 Javier Serrano Polo <jasp00/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -37,7 +37,7 @@
 #include "Song.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 int AutomationClip::s_quantization = 1;
@@ -103,8 +103,8 @@ bool AutomationClip::addObject( AutomatableModel * _obj, bool _search_dup )
 
 	m_objects.push_back(_obj);
 
-	connect( _obj, SIGNAL(destroyed(lmms::jo_id_t)),
-			this, SLOT(objectDestroyed(lmms::jo_id_t)),
+	connect( _obj, SIGNAL(destroyed(HexStudio::jo_id_t)),
+			this, SLOT(objectDestroyed(HexStudio::jo_id_t)),
 						Qt::DirectConnection );
 
 	emit dataChanged();
@@ -1052,7 +1052,7 @@ void AutomationClip::resolveAllIDs()
 						else
 						{
 							// FIXME: Remove this block once the automation system gets fixed
-							// This is a temporary fix for https://github.com/LMMS/lmms/issues/3781
+							// This is a temporary fix for https://github.com/HexStudio/HexStudio/issues/3781
 							o = Engine::projectJournal()->journallingObject(ProjectJournal::idFromSave(id));
 							if( o && dynamic_cast<AutomatableModel *>( o ) )
 							{
@@ -1061,7 +1061,7 @@ void AutomationClip::resolveAllIDs()
 							else
 							{
 								// FIXME: Remove this block once the automation system gets fixed
-								// This is a temporary fix for https://github.com/LMMS/lmms/issues/4781
+								// This is a temporary fix for https://github.com/HexStudio/HexStudio/issues/4781
 								o = Engine::projectJournal()->journallingObject(ProjectJournal::idToSave(id));
 								if( o && dynamic_cast<AutomatableModel *>( o ) )
 								{
@@ -1227,4 +1227,4 @@ std::vector<Track*> AutomationClip::combineAllTracks()
 	return combinedTrackList;
 }
 
-} // namespace lmms
+} // namespace HexStudio

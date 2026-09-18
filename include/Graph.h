@@ -4,7 +4,7 @@
  * Copyright (c) 2006-2007 Andreas Brandmaier <andy/at/brandmaier/dot/de>
  *               2008 Paul Giblock <drfaygo/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -34,7 +34,7 @@
 #include "ModelView.h"
 #include "LmmsTypes.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -224,6 +224,6 @@ private:
 };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_GUI_GRAPH_H

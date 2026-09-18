@@ -1,10 +1,10 @@
 /*
- * DataFile.h - class for reading and writing LMMS data files
+ * DataFile.h - class for reading and writing HexStudio data files
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2012-2013 Paul Giblock <p/at/pgiblock.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -34,7 +34,7 @@
 
 class QTextStream;
 
-namespace lmms
+namespace HexStudio
 {
 
 class ProjectVersion;
@@ -157,6 +157,6 @@ private:
 } ;
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_DATA_FILE_H

@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2026 Dalton Messmer <messmer.dalton/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -34,7 +34,7 @@
 #include "lmms_constants.h"
 #include "lmms_export.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 /**
@@ -422,6 +422,6 @@ private:
 	bool m_silenceTrackingEnabled = false;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_AUDIO_BUFFER_H

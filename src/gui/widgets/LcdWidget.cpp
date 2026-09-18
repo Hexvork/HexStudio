@@ -4,7 +4,7 @@
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2008 Paul Giblock <pgllama/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -34,7 +34,7 @@
 #include "FontHelper.h"
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 LcdWidget::LcdWidget(QWidget* parent, const QString& name, bool leadingZero) :
@@ -258,12 +258,13 @@ void LcdWidget::updateSize()
 	}
 	else
 	{
+		const auto labelFontMetrics = QFontMetrics(adjustedToPixelSize(font(), DEFAULT_FONT_SIZE));
 		setFixedSize(
 			qMax<int>(
 				m_cellWidth * m_numDigits + marginX1 + marginX2,
-				QFontMetrics(adjustedToPixelSize(font(), DEFAULT_FONT_SIZE)).horizontalAdvance(m_label)
+				labelFontMetrics.horizontalAdvance(m_label)
 			),
-			m_cellHeight + (2 * marginY) + 9
+			m_cellHeight + (2 * marginY) + labelFontMetrics.height() + 3
 		);
 	}
 
@@ -292,4 +293,4 @@ void LcdWidget::initUi(const QString& name , const QString& style)
 	updateSize();
 }
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

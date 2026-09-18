@@ -4,7 +4,7 @@
  * Copyright (c) 2014 Vesa Kivimäki <contact/dot/diizy/at/nbl/dot/fi>
  * Copyright (c) 2006-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,7 +28,7 @@
 #include "embed.h"
 #include "plugin_export.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 extern "C"
@@ -42,7 +42,7 @@ Plugin::Descriptor PLUGIN_EXPORT amplifier_plugin_descriptor =
 	"Vesa Kivimäki <contact/dot/diizy/at/nbl/dot/fi>",
 	0x0100,
 	Plugin::Type::Effect,
-	new PixmapLoader("lmms-plugin-logo"),
+	new PixmapLoader("HexStudio-plugin-logo"),
 	nullptr,
 	nullptr,
 } ;
@@ -100,4 +100,4 @@ PLUGIN_EXPORT Plugin* lmms_plugin_main(Model* parent, void* data)
 
 }
 
-} // namespace lmms
+} // namespace HexStudio

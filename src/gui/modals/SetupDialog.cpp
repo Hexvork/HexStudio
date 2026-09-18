@@ -1,9 +1,9 @@
 /*
- * SetupDialog.cpp - dialog for setting up LMMS
+ * SetupDialog.cpp - dialog for setting up HexStudio
  *
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -25,6 +25,7 @@
 
 #include <QCheckBox>
 #include <QComboBox>
+#include <QDir>
 #include <QGroupBox>
 #include <QImageReader>
 #include <QLabel>
@@ -68,7 +69,7 @@
 #include "MidiWinMM.h"
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -80,11 +81,20 @@ inline void labelWidget(QWidget * w, const QString & txt)
 	QFont f = title->font();
 	f.setBold(true);
 	title->setFont(f);
+	title->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
+	title->setMinimumHeight(title->fontMetrics().height() + 10);
+	title->setContentsMargins(0, 0, 0, 4);
 
 	QBoxLayout * boxLayout = dynamic_cast<QBoxLayout *>(w->layout());
 	assert(boxLayout);
 
 	boxLayout->addWidget(title);
+}
+
+inline void padGroupBoxLayout(QLayout * layout)
+{
+	layout->setContentsMargins(12, 26, 12, 12);
+	layout->setSpacing(8);
 }
 
 
@@ -119,7 +129,6 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 			"app", "disablebackup").toInt()),
 	m_openLastProject(ConfigManager::inst()->value(
 			"app", "openlastproject").toInt()),
-	m_detachBehavior{ConfigManager::inst()->value("ui", "detachbehavior", "show")},
 	m_loopMarkerMode{ConfigManager::inst()->value("app", "loopmarkermode", "dual")},
 	m_autoScroll(ConfigManager::inst()->value("ui", "autoscroll", "stepped")),
 	m_lang(ConfigManager::inst()->value(
@@ -185,7 +194,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	// Tab bar for the main tabs.
 	m_tabBar = new TabBar(main_w, QBoxLayout::TopToBottom);
 	m_tabBar->setExclusive(true);
-	m_tabBar->setFixedWidth(72);
+	m_tabBar->setFixedWidth(96);
 
 	// Settings widget.
 	auto settings_w = new QWidget(main_w);
@@ -234,6 +243,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	// GUI tab.
 	QGroupBox * guiGroupBox = new QGroupBox(tr("Graphical user interface (GUI)"), generalControls);
 	QVBoxLayout * guiGroupLayout = new QVBoxLayout(guiGroupBox);
+	padGroupBoxLayout(guiGroupLayout);
 
 	addCheckBox(tr("Enable tooltips"), guiGroupBox, guiGroupLayout,
 		m_tooltips, SLOT(toggleTooltips(bool)), true);
@@ -258,18 +268,52 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	addCheckBox(tr("Show warning when deleting a mixer channel that is in use"), guiGroupBox, guiGroupLayout,
 		m_mixerChannelDeletionWarning,	SLOT(toggleMixerChannelDeletionWarning(bool)), false);
 
-	m_detachBehaviorComboBox = new QComboBox{guiGroupBox};
+	auto themeModeComboBox = new QComboBox(guiGroupBox);
+	themeModeComboBox->addItem(tr("Light"), "light");
+	themeModeComboBox->addItem(tr("Dark"), "dark");
+	themeModeComboBox->addItem(tr("Custom theme directory"), "custom");
+	themeModeComboBox->setMinimumWidth(180);
 
-	m_detachBehaviorComboBox->addItem(tr("Attach and show when closed"), "show");
-	m_detachBehaviorComboBox->addItem(tr("Attach and hide when closed"), "hide");
-	m_detachBehaviorComboBox->addItem(tr("Always detached"), "detached");
+	const auto normalizedThemeDir = QDir::fromNativeSeparators(m_themeDir).toLower();
+	if (normalizedThemeDir.contains("/themes/fluent-light/"))
+	{
+		themeModeComboBox->setCurrentIndex(themeModeComboBox->findData("light"));
+	}
+	else if (normalizedThemeDir.contains("/themes/fluent-dark/"))
+	{
+		themeModeComboBox->setCurrentIndex(themeModeComboBox->findData("dark"));
+	}
+	else
+	{
+		themeModeComboBox->setCurrentIndex(themeModeComboBox->findData("custom"));
+	}
 
-	m_detachBehaviorComboBox->setCurrentIndex(m_detachBehaviorComboBox->findData(m_detachBehavior));
-	connect(m_detachBehaviorComboBox, qOverload<int>(&QComboBox::currentIndexChanged),
-		this, &SetupDialog::detachBehaviorChanged);
+	connect(themeModeComboBox, qOverload<int>(&QComboBox::currentIndexChanged), this,
+		[this, themeModeComboBox]
+		{
+			const auto mode = themeModeComboBox->currentData().toString();
+			if (mode == "custom")
+			{
+				return;
+			}
 
-	guiGroupLayout->addWidget(new QLabel{tr("Detached window behavior"), guiGroupBox});
-	guiGroupLayout->addWidget(m_detachBehaviorComboBox);
+			const auto themeName = mode == "dark" ? QStringLiteral("fluent-dark") : QStringLiteral("fluent-light");
+			m_themeDir = QDir::toNativeSeparators(ConfigManager::inst()->dataDir() + "themes/" + themeName + "/");
+			if (m_themeDirLineEdit)
+			{
+				m_themeDirLineEdit->setText(m_themeDir);
+			}
+			showRestartWarning();
+		});
+
+	auto themeModeLayout = new QHBoxLayout;
+	themeModeLayout->setContentsMargins(0, 0, 0, 0);
+	themeModeLayout->setSpacing(8);
+	auto themeModeLabel = new QLabel{tr("Color theme"), guiGroupBox};
+	themeModeLabel->setMinimumWidth(120);
+	themeModeLayout->addWidget(themeModeLabel);
+	themeModeLayout->addWidget(themeModeComboBox, 1);
+	guiGroupLayout->addLayout(themeModeLayout);
 
 	m_loopMarkerComboBox = new QComboBox{guiGroupBox};
 
@@ -302,6 +346,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	// Projects tab.
 	QGroupBox * projectsGroupBox = new QGroupBox(tr("Projects"), generalControls);
 	QVBoxLayout * projectsGroupLayout = new QVBoxLayout(projectsGroupBox);
+	padGroupBoxLayout(projectsGroupLayout);
 
 	addCheckBox(tr("Compress project files by default"), projectsGroupBox, projectsGroupLayout,
 		m_MMPZ, SLOT(toggleMMPZ(bool)), true);
@@ -317,6 +362,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	// Language tab.
 	QGroupBox * languageGroupBox = new QGroupBox(tr("Language"), generalControls);
 	QVBoxLayout * languageGroupLayout = new QVBoxLayout(languageGroupBox);
+	padGroupBoxLayout(languageGroupLayout);
 
 	auto changeLang = new QComboBox(languageGroupBox);
 	languageGroupLayout->addWidget(changeLang);
@@ -395,6 +441,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	// Autosave tab.
 	QGroupBox * autoSaveBox = new QGroupBox(tr("Autosave"), performance_w);
 	QVBoxLayout * autoSaveLayout = new QVBoxLayout(autoSaveBox);
+	padGroupBoxLayout(autoSaveLayout);
 	QHBoxLayout * autoSaveSubLayout = new QHBoxLayout();
 
 	m_saveIntervalSlider = new QSlider(Qt::Horizontal, autoSaveBox);
@@ -434,6 +481,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	// UI effect vs. performance tab.
 	QGroupBox * uiFxBox = new QGroupBox(tr("User interface (UI) effects vs. performance"), performance_w);
 	QVBoxLayout * uiFxLayout = new QVBoxLayout(uiFxBox);
+	padGroupBoxLayout(uiFxLayout);
 
 	addCheckBox(tr("Smooth scroll in song editor"), uiFxBox, uiFxLayout,
 		m_smoothScroll, SLOT(toggleSmoothScroll(bool)), false);
@@ -444,6 +492,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	// Plugins group
 	QGroupBox * pluginsBox = new QGroupBox(tr("Plugins"), performance_w);
 	QVBoxLayout * pluginsLayout = new QVBoxLayout(pluginsBox);
+	padGroupBoxLayout(pluginsLayout);
 
 	m_vstEmbedLbl = new QLabel(pluginsBox);
 	m_vstEmbedLbl->setText(tr("VST plugins embedding:"));
@@ -496,6 +545,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	// Audio interface group
 	QGroupBox * audioInterfaceBox = new QGroupBox(tr("Audio interface"), audio_w);
 	QVBoxLayout * audioInterfaceLayout = new QVBoxLayout(audioInterfaceBox);
+	padGroupBoxLayout(audioInterfaceLayout);
 
 	m_audioInterfaces = new QComboBox(audioInterfaceBox);
 	audioInterfaceLayout->addWidget(m_audioInterfaces);
@@ -594,6 +644,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 
 	auto sampleRateLabel = new QLabel{sampleRateBox};
 	auto sampleRateLayout = new QVBoxLayout{sampleRateBox};
+	padGroupBoxLayout(sampleRateLayout);
 	sampleRateLayout->addLayout(sampleRateSubLayout);
 	sampleRateLayout->addWidget(sampleRateLabel);
 
@@ -620,6 +671,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	// Buffer size group
 	QGroupBox * bufferSizeBox = new QGroupBox(tr("Buffer size"), audio_w);
 	QVBoxLayout * bufferSizeLayout = new QVBoxLayout(bufferSizeBox);
+	padGroupBoxLayout(bufferSizeLayout);
 	QHBoxLayout * bufferSizeSubLayout = new QHBoxLayout();
 
 	m_bufferSizeSlider = new QSlider(Qt::Horizontal, bufferSizeBox);
@@ -656,6 +708,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 
 	const auto otherBox = new QGroupBox(tr("Other"), audio_w);
 	const auto otherBoxLayout = new QVBoxLayout{otherBox};
+	padGroupBoxLayout(otherBoxLayout);
 
 	const auto enableMixSanitizationCheckbox = addCheckBox(tr("Enable mix sanitization"), otherBox, otherBoxLayout,
 		m_mixSanitization, SLOT(toggleMixSanitization(bool)), false);
@@ -682,6 +735,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	// MIDI interface group
 	QGroupBox * midiInterfaceBox = new QGroupBox(tr("MIDI interface"), midi_w);
 	QVBoxLayout * midiInterfaceLayout = new QVBoxLayout(midiInterfaceBox);
+	padGroupBoxLayout(midiInterfaceLayout);
 
 	m_midiInterfaces = new QComboBox(midiInterfaceBox);
 	midiInterfaceLayout->addWidget(m_midiInterfaces);
@@ -758,6 +812,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	// MIDI autoassign group
 	QGroupBox * midiAutoAssignBox = new QGroupBox(tr("Automatically assign MIDI controller to selected track"), midi_w);
 	QVBoxLayout * midiAutoAssignLayout = new QVBoxLayout(midiAutoAssignBox);
+	padGroupBoxLayout(midiAutoAssignLayout);
 
 	m_assignableMidiDevices = new QComboBox(midiAutoAssignBox);
 	midiAutoAssignLayout->addWidget(m_assignableMidiDevices);
@@ -779,6 +834,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	// MIDI Recording tab
 	auto* midiRecordingTab = new QGroupBox(tr("Behavior when recording"), midi_w);
 	auto* midiRecordingLayout = new QVBoxLayout(midiRecordingTab);
+	padGroupBoxLayout(midiRecordingLayout);
 	{
 		auto *box = addCheckBox(tr("Auto-quantize notes in Piano Roll"),
 								midiRecordingTab, midiRecordingLayout,
@@ -823,6 +879,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 							QLineEdit*& lineEdit, const char* pixmap = "project_open") {
 		auto pathEntryGroupBox = new QGroupBox(caption, pathSelectors);
 		QHBoxLayout * pathEntryLayout = new QHBoxLayout(pathEntryGroupBox);
+		padGroupBoxLayout(pathEntryLayout);
 
 		lineEdit = new QLineEdit(content, pathEntryGroupBox);
 		connect(lineEdit, SIGNAL(textChanged(const QString&)),
@@ -870,6 +927,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 		SLOT(setThemeDir(const QString&)),
 		SLOT(openThemeDir()),
 		m_themeDirLineEdit);
+
 	addPathEntry(tr("Background artwork"), m_backgroundPicFile,
 		SLOT(setBackgroundPicFile(const QString&)),
 		SLOT(openBackgroundPicFile()),
@@ -956,7 +1014,8 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	vlayout->addSpacing(10);
 
 	// Ensure that we cannot make the dialog smaller than it wants to be
-	setMinimumWidth(width());
+	setMinimumSize(760, 560);
+	resize(qMax(width(), 820), qMax(height(), 620));
 
 	show();
 }
@@ -975,7 +1034,7 @@ SetupDialog::~SetupDialog()
 void SetupDialog::accept()
 {
 	/* Hide dialog before setting values. This prevents an obscure bug
-	where non-embedded VST windows would steal focus and prevent LMMS
+	where non-embedded VST windows would steal focus and prevent HexStudio
 	from taking mouse input, rendering the application unusable. */
 	QDialog::accept();
 
@@ -1007,7 +1066,6 @@ void SetupDialog::accept()
 					QString::number(!m_disableBackup));
 	ConfigManager::inst()->setValue("app", "openlastproject",
 					QString::number(m_openLastProject));
-	ConfigManager::inst()->setValue("ui", "detachbehavior", m_detachBehavior);
 	ConfigManager::inst()->setValue("app", "loopmarkermode", m_loopMarkerMode);
 	ConfigManager::inst()->setValue("app", "language", m_lang);
 	ConfigManager::inst()->setValue("ui", "autoscroll", m_autoScroll);
@@ -1148,12 +1206,6 @@ void SetupDialog::toggleOpenLastProject(bool enabled)
 }
 
 
-void SetupDialog::detachBehaviorChanged()
-{
-	m_detachBehavior = m_detachBehaviorComboBox->currentData().toString();
-}
-
-
 void SetupDialog::loopMarkerModeChanged()
 {
 	m_loopMarkerMode = m_loopMarkerComboBox->currentData().toString();
@@ -1261,7 +1313,7 @@ void SetupDialog::updateBufferSizeWarning(int value)
 {
 	QString text = "<ul>";
 	// 'value' is not a power of 2 (for value > 0) and under 256. On buffer sizes larger than 256
-	// lmms works with chunks of size 256 and only the final mix will use the actual buffer size.
+	// HexStudio works with chunks of size 256 and only the final mix will use the actual buffer size.
 	// Plugins don't see a larger buffer size than 256 so anything larger than this is functionally
 	// a 'power of 2' value.
 	if(((value & (value - 1)) != 0) && value < 256)
@@ -1510,4 +1562,4 @@ void SetupDialog::showRestartWarning()
 }
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

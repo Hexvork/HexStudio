@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2008 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -36,13 +36,13 @@
 
 class QToolBar;
 
-namespace lmms {
+namespace HexStudio {
 
 class Timeline;
 
-} // namespace lmms
+} // namespace HexStudio
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 class TextFloat;
@@ -243,6 +243,6 @@ private:
 	Action m_action = Action::NoAction;
 };
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_TIMELINE_WIDGET_H

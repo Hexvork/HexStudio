@@ -7,7 +7,7 @@
  *
  * Copyright (c) 2015 Colin Wallace <wallace.colin.a@gmail.com>
  * Copyright (c) 2016 Steffen Baranowsky <baramgb@freenet.de>
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -38,24 +38,28 @@
 #include <QMetaMethod>
 #include <QMoveEvent>
 #include <QPainter>
+#include <QPainterPath>
 #include <QPushButton>
 #include <QStyleOption>
 #include <QStyleOptionTitleBar>
 #include <QWindow>
 
 #include "ConfigManager.h"
+#include "RuntimeLog.h"
 #include "embed.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
 SubWindow::SubWindow(QWidget* parent, Qt::WindowFlags windowFlags)
 	: QMdiSubWindow{parent, windowFlags}
-	, m_buttonSize{17, 17}
+	, m_buttonSize{28, 28}
 	, m_titleBarHeight{titleBarHeight()}
 	, m_hasFocus{false}
-	, m_isDetachable{true}
+	, m_isDetachable{false}
+	, m_loggedVisible{false}
+	, m_suppressVisibilityLog{false}
 {
 	// initialize the tracked geometry to whatever Qt thinks the normal geometry currently is.
 	// this should always work, since QMdiSubWindows will not start as maximized
@@ -69,7 +73,9 @@ SubWindow::SubWindow(QWidget* parent, Qt::WindowFlags windowFlags)
 	// close, maximize, restore, and detach buttons
 	auto createButton = [this](std::string_view iconName, const QString& tooltip) -> QPushButton* {
 		auto button = new QPushButton{embed::getIconPixmap(iconName), QString{}, this};
+		button->setObjectName(QStringLiteral("subWindowTitleButton"));
 		button->resize(m_buttonSize);
+		button->setIconSize(QSize{16, 16});
 		button->setFocusPolicy(Qt::NoFocus);
 		button->setCursor(Qt::ArrowCursor);
 		button->setAttribute(Qt::WA_NoMousePropagation);
@@ -123,25 +129,32 @@ void SubWindow::paintEvent( QPaintEvent * )
 	if (isMaximized()) { return; }
 
 	QPainter p( this );
+	p.setRenderHint(QPainter::Antialiasing, true);
 	QRect rect( 0, 0, width(), m_titleBarHeight );
 
 	const bool isActive = windowState() & Qt::WindowActive;
 
-	p.fillRect( rect, isActive ? activeColor() : p.pen().brush() );
+	const QRectF titleRect(1, 1, width() - 2, m_titleBarHeight - 1);
+	QPainterPath titlePath;
+	titlePath.addRoundedRect(titleRect, 8, 8);
+	p.fillPath(titlePath, isActive ? activeColor() : p.pen().brush());
 
 	// window border
 	p.setPen( borderColor() );
 
-	// bottom, left, and right lines
-	p.drawLine( 0, height() - 1, width(), height() - 1 );
-	p.drawLine( 0, m_titleBarHeight, 0, height() - 1 );
-	p.drawLine( width() - 1, m_titleBarHeight, width() - 1, height() - 1 );
+	QPainterPath framePath;
+	framePath.addRoundedRect(QRectF(0.5, 0.5, width() - 1, height() - 1), 9, 9);
+	p.drawPath(framePath);
 
 	// window icon
 	if( widget() )
 	{
-		QPixmap winicon( widget()->windowIcon().pixmap( m_buttonSize ) );
-		p.drawPixmap( 3, 3, m_buttonSize.width(), m_buttonSize.height(), winicon );
+		QPixmap winicon( widget()->windowIcon().pixmap(QSize{16, 16}) );
+		if (winicon.isNull())
+		{
+			winicon = embed::getIconPixmap("icon_small").scaled(QSize{16, 16}, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+		}
+		p.drawPixmap( 8, (m_titleBarHeight - 16) / 2, 16, 16, winicon );
 	}
 }
 
@@ -198,10 +211,29 @@ void SubWindow::setVisible(bool visible)
 
 void SubWindow::showEvent(QShowEvent* e)
 {
-	if (ConfigManager::inst()->value("ui", "detachbehavior", "show") == "detached") { detach(); }
+	QMdiSubWindow::showEvent(e);
+
 	if (isDetached())
 	{
 		widget()->setWindowState((widget()->windowState() & ~Qt::WindowMinimized) | Qt::WindowActive);
+	}
+
+	if (!m_suppressVisibilityLog && !m_loggedVisible)
+	{
+		RuntimeLog::pageOpened(logTitle());
+		m_loggedVisible = true;
+	}
+}
+
+
+void SubWindow::hideEvent(QHideEvent* e)
+{
+	QMdiSubWindow::hideEvent(e);
+
+	if (!m_suppressVisibilityLog && m_loggedVisible)
+	{
+		RuntimeLog::pageClosed(logTitle());
+		m_loggedVisible = false;
 	}
 }
 
@@ -237,9 +269,6 @@ void SubWindow::setDetached(bool on)
 	if (on) { detach(); }
 	else { attach(); }
 }
-
-
-
 
 /**
  * @brief SubWindow::elideText
@@ -336,7 +365,9 @@ void SubWindow::detach()
 	flags &= ~Qt::SubWindow;
 	flags |= Qt::WindowMinimizeButtonHint;
 
+	m_suppressVisibilityLog = true;
 	hide();
+	m_suppressVisibilityLog = false;
 	widget()->setWindowFlags(flags);
 
 	if (shown) { widget()->show(); }
@@ -430,6 +461,24 @@ void SubWindow::updateTitleBar()
 }
 
 
+QString SubWindow::logTitle() const
+{
+	if (widget())
+	{
+		const QString title = widget()->windowTitle();
+		if (!title.isEmpty())
+		{
+			return title;
+		}
+
+		return QString::fromLatin1(widget()->metaObject()->className());
+	}
+
+	const QString title = windowTitle();
+	return title.isEmpty() ? QString::fromLatin1(metaObject()->className()) : title;
+}
+
+
 /**
  * @brief SubWindow::moveEvent
  * 
@@ -487,11 +536,11 @@ void SubWindow::adjustTitleBar()
 	m_detachBtn->hide();
 	m_closeBtn->show();
 
-	const int rightSpace = 3;
-	const int buttonGap = 1;
-	const int menuButtonSpace = 24;
+	const int rightSpace = 8;
+	const int buttonGap = 4;
+	const int menuButtonSpace = 32;
 
-	auto buttonPos = QPoint{width() - rightSpace - m_buttonSize.width(), 3};
+	auto buttonPos = QPoint{width() - rightSpace - m_buttonSize.width(), (m_titleBarHeight - m_buttonSize.height()) / 2};
 	const auto buttonStep = QPoint{m_buttonSize.width() + buttonGap, 0};
 
 	// the buttonBarWidth depends on the number of buttons.
@@ -665,4 +714,4 @@ bool SubWindow::eventFilter(QObject* obj, QEvent* event)
 }
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

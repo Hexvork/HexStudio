@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2020-2020 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 #include <cstdint>
 
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -71,7 +71,7 @@ template<> struct Lv2UridCache::IdForType<float> { static constexpr auto value =
 template<> struct Lv2UridCache::IdForType<std::int32_t> { static constexpr auto value = Id::atom_Int; };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HAVE_LV2
 

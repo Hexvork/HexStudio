@@ -4,7 +4,7 @@
  * Copyright (c) 2006-2007 Danny McRae <khjklujn@netscape.net>
  * Copyright (c) 2008-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -37,24 +37,28 @@
 #include "GroupBox.h"
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 EffectRackView::EffectRackView( EffectChain* model, QWidget* parent ) :
 	QWidget( parent ),
 	ModelView( nullptr, this )
 {
+	setObjectName("effectRackView");
 	auto mainLayout = new QVBoxLayout(this);
-	mainLayout->setContentsMargins(5, 5, 5, 5);
+	mainLayout->setContentsMargins(6, 6, 6, 6);
+	mainLayout->setSpacing(6);
 
 	m_effectsGroupBox = new GroupBox( tr( "EFFECTS CHAIN" ) );
+	m_effectsGroupBox->setObjectName("effectChainGroupBox");
 	mainLayout->addWidget( m_effectsGroupBox );
 
 	auto effectsLayout = new QVBoxLayout(m_effectsGroupBox);
-	effectsLayout->setSpacing( 0 );
-	effectsLayout->setContentsMargins( 2, m_effectsGroupBox->titleBarHeight() + 2, 2, 2 );
+	effectsLayout->setSpacing( 6 );
+	effectsLayout->setContentsMargins( 6, m_effectsGroupBox->titleBarHeight() + 6, 6, 6 );
 
 	m_scrollArea = new QScrollArea;
+	m_scrollArea->setObjectName("effectRackScrollArea");
 	m_scrollArea->setVerticalScrollBarPolicy( Qt::ScrollBarAlwaysOn );
 	m_scrollArea->setHorizontalScrollBarPolicy( Qt::ScrollBarAlwaysOff );
 	m_scrollArea->setPalette( QApplication::palette( m_scrollArea ) );
@@ -64,6 +68,7 @@ EffectRackView::EffectRackView( EffectChain* model, QWidget* parent ) :
 	effectsLayout->addWidget( m_scrollArea );
 
 	auto addButton = new QPushButton;
+	addButton->setObjectName("addEffectButton");
 	addButton->setText( tr( "Add effect" ) );
 	addButton->setFocusPolicy(Qt::NoFocus);
 
@@ -267,9 +272,9 @@ void EffectRackView::addEffect()
 
 void EffectRackView::modelChanged()
 {
-	//clearViews();
+	clearViews();
 	m_effectsGroupBox->setModel( &fxChain()->m_enabledModel );
-	connect( fxChain(), SIGNAL(aboutToClear()), this, SLOT(clearViews()));
+	connect(fxChain(), &EffectChain::aboutToClear, this, &EffectRackView::clearViews, Qt::UniqueConnection);
 	update();
 }
 
@@ -285,4 +290,4 @@ QSize EffectRackView::sizeHint() const
 
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

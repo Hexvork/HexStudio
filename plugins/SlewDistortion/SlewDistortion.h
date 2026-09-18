@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2025 Lost Robot <r94231/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 #include "lmms_math.h"
 #include "OversamplingHelpers.h"
 
-namespace lmms
+namespace HexStudio
 {
 constexpr inline float SLEW_DISTORTION_MIN_FLOOR = 0.0012589f;// -72 dBFS
 constexpr inline float SLEW_DISTORTION_DC_FREQ = 7.f;
@@ -86,6 +86,6 @@ private:
 	friend class gui::SlewDistortionControlDialog;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_SLEW_DISTORTION_H

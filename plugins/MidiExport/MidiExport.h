@@ -4,7 +4,7 @@
  * Copyright (c) 2015 Mohamed Abdel Maksoud <mohamed at amaksoud.com>
  * Copyright (c) 2017 Hyunjin Song <tteu.ingog/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -33,7 +33,7 @@
 
 class QDomNode;
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -97,6 +97,6 @@ private:
 } ;
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif

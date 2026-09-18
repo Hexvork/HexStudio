@@ -5,7 +5,7 @@
  *
  * Copyright (c) 2020 Tien Dat Nguyen <ntd.bk.k56/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -35,7 +35,7 @@
 #include <QVariant>
 #include <QWheelEvent>
 
-namespace lmms
+namespace HexStudio
 {
 
 /**
@@ -170,6 +170,6 @@ inline bool setContent(QDomDocument& doc, QIODevice* dev, bool namespaceProcessi
 #endif
 }
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_DEPRECATIONHELPER_H

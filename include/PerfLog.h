@@ -1,9 +1,9 @@
 /*
  * PerfLog.h - Small performance logger
  *
- * Copyright (c) 2017-2018 LMMS Developers
+ * Copyright (c) 2017-2018 HexStudio Developers
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,7 +28,7 @@
 #include <ctime>
 #include <QString>
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -75,6 +75,6 @@ class PerfLogTimer
 };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_PERFLOG_H

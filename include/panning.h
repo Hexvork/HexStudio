@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 
 #include <cmath>
 
-namespace lmms
+namespace HexStudio
 {
 
 inline constexpr panning_t PanningRight = 100;
@@ -59,6 +59,6 @@ inline int panningToMidi( panning_t _p )
 }
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_PANNING_H

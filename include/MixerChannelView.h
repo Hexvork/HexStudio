@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2024 saker
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,11 +32,11 @@ class QLabel;
 class QLineEdit;
 class QStackedWidget;
 
-namespace lmms {
+namespace HexStudio {
 class MixerChannel;
 }
 
-namespace lmms::gui {
+namespace HexStudio::gui {
 class AutomatableButton;
 class EffectRackView;
 class Fader;
@@ -133,6 +133,6 @@ private:
 
 	friend class MixerView;
 };
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_MIXER_CHANNEL_VIEW_H

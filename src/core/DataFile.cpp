@@ -4,7 +4,7 @@
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2012-2013 Paul Giblock    <p/at/pgiblock.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -56,7 +56,7 @@
 
 #include "lmmsversion.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -125,7 +125,7 @@ namespace
 
 
 DataFile::DataFile( Type type ) :
-	QDomDocument( "lmms-project" ),
+	QDomDocument( "HexStudio-project" ),
 	m_fileName(""),
 	m_content(),
 	m_head(),
@@ -133,10 +133,10 @@ DataFile::DataFile( Type type ) :
 	m_fileVersion( UPGRADE_METHODS.size() )
 {
 	appendChild( createProcessingInstruction("xml", "version=\"1.0\""));
-	QDomElement root = createElement( "lmms-project" );
+	QDomElement root = createElement( "HexStudio-project" );
 	root.setAttribute( "version", m_fileVersion );
 	root.setAttribute( "type", typeName( type ) );
-	root.setAttribute( "creator", "LMMS" );
+	root.setAttribute( "creator", "HexStudio" );
 	root.setAttribute( "creatorversion", LMMS_VERSION );
 	root.setAttribute("creatorplatform", QSysInfo::kernelType());
 	root.setAttribute("creatorplatformtype", QSysInfo::productType());
@@ -1174,7 +1174,7 @@ void DataFile::upgrade_1_1_91()
 	for( int i = 0; !list.item( i ).isNull(); ++i )
 	{
 		QDomElement el = list.item( i ).toElement();
-		if( el.attribute( "name" ) == "plugin" && el.attribute( "value" ) == "vocoder-lmms" ) {
+		if( el.attribute( "name" ) == "plugin" && el.attribute( "value" ) == "vocoder-HexStudio" ) {
 			el.setAttribute( "value", "vocoder" );
 		}
 	}
@@ -1671,7 +1671,7 @@ void DataFile::upgrade_1_3_0()
 void DataFile::upgrade_noHiddenAutomationTracks()
 {
 	// convert global automation tracks to non-hidden
-	QDomElement song = firstChildElement("lmms-project")
+	QDomElement song = firstChildElement("HexStudio-project")
 		.firstChildElement("song");
 	QDomElement trackContainer = song.firstChildElement("trackcontainer");
 	QDomElement globalAutomationTrack = song.firstChildElement("track");
@@ -1804,7 +1804,7 @@ void DataFile::upgrade_fixCMTDelays()
 		// We are only interested in LADSPA plugins
 		if (effect.attribute("name") != "ladspaeffect") { continue; }
 
-		// Fetch all attributes (LMMS) beneath the LADSPA effect so that we can check the value of the plugin attribute (XML)
+		// Fetch all attributes (HexStudio) beneath the LADSPA effect so that we can check the value of the plugin attribute (XML)
 		auto attributes = effect.elementsByTagName("attribute");
 		for (int j = 0; j < attributes.size(); ++j)
 		{
@@ -2032,7 +2032,7 @@ void DataFile::upgrade_loopsRename()
 	mapSrcAttributeInElementsWithResources(namesToNamesWithBPMsMap);
 }
 
-//! Update MIDI CC indexes, so that they are counted from 0. Older releases of LMMS
+//! Update MIDI CC indexes, so that they are counted from 0. Older releases of HexStudio
 //! count the CCs from 1.
 void DataFile::upgrade_midiCCIndexing()
 {
@@ -2122,7 +2122,7 @@ void DataFile::upgrade()
 	// update document meta data
 	documentElement().setAttribute( "version", m_fileVersion );
 	documentElement().setAttribute( "type", typeName( type() ) );
-	documentElement().setAttribute( "creator", "LMMS" );
+	documentElement().setAttribute( "creator", "HexStudio" );
 	documentElement().setAttribute( "creatorversion", LMMS_VERSION );
 	documentElement().setAttribute("creatorplatform", QSysInfo::kernelType());
 	documentElement().setAttribute("creatorplatformtype", QSysInfo::productType());
@@ -2150,13 +2150,13 @@ void DataFile::loadData( const QByteArray & _data, const QString & _sourceFile )
 {
 	QString errorMsg;
 	int line = -1, col = -1;
-	if (!lmms::setContent(*this, _data, &errorMsg, &line, &col))
+	if (!HexStudio::setContent(*this, _data, &errorMsg, &line, &col))
 	{
 		// parsing failed? then try to uncompress data
 		QByteArray uncompressed = qUncompress( _data );
 		if( !uncompressed.isEmpty() )
 		{
-			if (lmms::setContent(*this, uncompressed, &errorMsg, &line, &col))
+			if (HexStudio::setContent(*this, uncompressed, &errorMsg, &line, &col))
 			{
 				line = col = -1;
 			}
@@ -2245,7 +2245,7 @@ void findIds(const QDomElement& elem, QList<jo_id_t>& idList)
 
 unsigned int DataFile::legacyFileVersion()
 {
-	// Version of LMMs that created this project
+	// Version of HexStudio that created this project
 	ProjectVersion creator =
 		documentElement().attribute( "creatorversion" ).
 		replace( "svn", "" );
@@ -2257,4 +2257,4 @@ unsigned int DataFile::legacyFileVersion()
 	return std::distance( UPGRADE_VERSIONS.begin(), firstRequiredUpgrade );
 }
 
-} // namespace lmms
+} // namespace HexStudio

@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2025 Lost Robot <r94231/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,7 +28,7 @@
 
 #include "SlewDistortion.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 SlewDistortionControls::SlewDistortionControls(SlewDistortion* effect) :
@@ -181,4 +181,4 @@ void SlewDistortionControls::saveSettings(QDomDocument& doc, QDomElement& parent
 
 
 
-} // namespace lmms
+} // namespace HexStudio

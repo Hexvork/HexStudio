@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2025 Keratin
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -48,19 +48,19 @@ private slots:
 
 	void initTestCase()
 	{
-		using namespace lmms;
+		using namespace HexStudio;
 		Engine::init(true);
 	}
 
 	void cleanupTestCase()
 	{
-		using namespace lmms;
+		using namespace HexStudio;
 		Engine::destroy();
 	}
 
 	void JumpedTests()
 	{
-		using namespace lmms;
+		using namespace HexStudio;
 
 		Timeline timeline = Timeline();
 		connect(&timeline, &Timeline::positionChanged, this, &TimelineTest::onPositionChanged);
@@ -83,7 +83,7 @@ private slots:
 
 	void ElapsedTimeTests()
 	{
-		using namespace lmms;
+		using namespace HexStudio;
 
 		Timeline timeline = Timeline();
 		connect(&timeline, &Timeline::positionChanged, this, &TimelineTest::onPositionChanged);

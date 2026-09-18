@@ -1,9 +1,9 @@
 /*
- * MainWindow.h - declaration of class MainWindow, the main window of LMMS
+ * MainWindow.h - declaration of class MainWindow, the main window of HexStudio
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -37,7 +37,7 @@ class QAction;
 class QDomElement;
 class QGridLayout;
 
-namespace lmms
+namespace HexStudio
 {
 
 namespace gui
@@ -137,6 +137,8 @@ public:
 	static void saveWidgetState( QWidget * _w, QDomElement & _de );
 	static void restoreWidgetState( QWidget * _w, const QDomElement & _de );
 	void setAllSubWindowsDetached(bool detached);
+	void normalizeProjectWindowStack();
+	void centerProjectWindow(QWidget* window, qreal sizeFactor);
 
 	bool eventFilter(QObject* watched, QEvent* event) override;
 
@@ -218,6 +220,7 @@ private:
 
 	QWidget * m_toolBar;
 	QGridLayout * m_toolBarLayout;
+	bool m_finalized;
 
 	struct keyModifiers
 	{
@@ -240,6 +243,7 @@ private:
 	QBasicTimer m_updateTimer;
 	QTimer m_autoSaveTimer;
 	int m_autoSaveInterval;
+	bool m_openProjectDialogActive;
 
 	friend class GuiApplication;
 
@@ -271,6 +275,6 @@ signals:
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_GUI_MAIN_WINDOW_H

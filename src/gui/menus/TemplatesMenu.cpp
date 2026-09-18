@@ -9,7 +9,7 @@
 #include "MainWindow.h"
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -74,4 +74,4 @@ void TemplatesMenu::addTemplatesFromDir( const QDir& dir ) {
 }
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

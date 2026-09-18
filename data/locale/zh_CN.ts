@@ -10545,6 +10545,11 @@ Please make sure you have write permission to the file and the directory contain
         <translation>正在准备文件浏览器</translation>
     </message>
     <message>
+        <location filename="../../src/gui/MainWindow.cpp" line="114" />
+        <source>My Favorites</source>
+        <translation>我喜欢的</translation>
+    </message>
+    <message>
         <location filename="../../src/gui/MainWindow.cpp" line="119" />
         <source>My Projects</source>
         <translation>我的工程</translation>
@@ -13504,6 +13509,26 @@ Warning: This operation can not be undone.</source>
         <location filename="../../src/gui/modals/SetupDialog.cpp" line="232" />
         <source>Graphical user interface (GUI)</source>
         <translation>图形用户界面 (GUI)</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/modals/SetupDialog.cpp" line="308" />
+        <source>Color theme</source>
+        <translation>颜色主题</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/modals/SetupDialog.cpp" line="268" />
+        <source>Light</source>
+        <translation>明亮</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/modals/SetupDialog.cpp" line="269" />
+        <source>Dark</source>
+        <translation>黑暗</translation>
+    </message>
+    <message>
+        <location filename="../../src/gui/modals/SetupDialog.cpp" line="270" />
+        <source>Custom theme directory</source>
+        <translation>自定义主题目录</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/SetupDialog.cpp" line="235" />

@@ -1,10 +1,19 @@
 ---
 name: build
-'on': [push, pull_request]
+'on':
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Draft release tag (e.g. v1.3.1). Leave empty to build without a release.'
+        required: false
+        default: ''
+        type: string
 permissions:
   contents: write
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 jobs:
   linux-x86_64:
@@ -348,13 +357,6 @@ jobs:
           path: |
             build/lmms-*.exe
             build/HexStudio-*.exe
-      - name: Upload installers to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            build/lmms-*.exe
-            build/HexStudio-*.exe
       - name: Trim ccache and print statistics
         run: |
           ccache --cleanup
@@ -466,13 +468,6 @@ jobs:
           path: |
             build\lmms-*.exe
             build\HexStudio-*.exe
-      - name: Upload installers to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            build/lmms-*.exe
-            build/HexStudio-*.exe
       - name: Upload translation files (debug)
         uses: actions/upload-artifact@v4
         with:
@@ -545,13 +540,6 @@ jobs:
           path: |
             build\lmms-*.exe
             build\HexStudio-*.exe
-      - name: Upload installers to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            build/lmms-*.exe
-            build/HexStudio-*.exe
       - name: Trim ccache and print statistics
         run: |
           /clang64/bin/ccache.exe --cleanup
@@ -561,3 +549,23 @@ jobs:
           /clang64/bin/ccache.exe --show-stats --verbose
         env:
           CCACHE_MAXSIZE: 500MB
+  release-draft:
+    name: release-draft
+    needs: [mingw, msvc, msys2]
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.release_tag != '') ||
+      startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download installers
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '{mingw64,msvc-x64,windows-arm64}'
+          merge-multiple: true
+          path: installers
+      - name: Create draft release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          tag_name: ${{ github.event.inputs.release_tag || github.ref_name }}
+          files: installers/*.exe

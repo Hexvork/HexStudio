@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2025 Roshan M R (Ross Maxx) <mrroshan127/at/gmail/dot/com>
  * 
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -25,12 +25,12 @@
 #ifndef LMMS_COMMON_MACROS_H
 #define LMMS_COMMON_MACROS_H
 
-namespace lmms
+namespace HexStudio
 {
 
 #define LMMS_STRINGIFY(s) LMMS_STR(s) // a macro used to stringify the plugin name
 #define LMMS_STR(PN) #PN
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_COMMON_MACROS_H

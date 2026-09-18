@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2008 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * 
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,7 +28,7 @@
 #include "EffectControls.h"
 #include "StereoEnhancerControlDialog.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -72,6 +72,6 @@ private:
 } ;
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif /*_STEREO_ENHANCER_CONTROLS_H*/

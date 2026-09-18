@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2025 Lost Robot <r94231/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -29,7 +29,7 @@
 #include "SlewDistortionControlDialog.h"
 #include "ComboBox.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 constexpr int SLEWDIST_MAX_OVERSAMPLE_STAGES = 5;
@@ -115,6 +115,6 @@ private:
 	friend class SlewDistortion;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_SLEW_DISTORTION_CONTROLS_H

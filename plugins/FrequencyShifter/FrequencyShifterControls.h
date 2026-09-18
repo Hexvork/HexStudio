@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2025 Lost Robot <r94231/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -27,7 +27,7 @@
 #include "EffectControls.h"
 #include "FrequencyShifterControlDialog.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 class FrequencyShifterEffect;
@@ -81,6 +81,6 @@ public:
 	BoolModel m_resetLfo;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_FREQUENCY_SHIFTER_CONTROLS_H

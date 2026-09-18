@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -116,7 +116,7 @@ private:
 
 } // namespace PE
 
-namespace lmms
+namespace HexStudio
 {
 
 enum class ExecutableType
@@ -185,8 +185,8 @@ VstPlugin::VstPlugin( const QString & _plugin ) :
 
 	setTempo( Engine::getSong()->getTempo() );
 
-	connect( Engine::getSong(), SIGNAL( tempoChanged( lmms::bpm_t ) ),
-			this, SLOT( setTempo( lmms::bpm_t ) ), Qt::DirectConnection );
+	connect( Engine::getSong(), SIGNAL( tempoChanged( HexStudio::bpm_t ) ),
+			this, SLOT( setTempo( HexStudio::bpm_t ) ), Qt::DirectConnection );
 	connect( Engine::audioEngine(), SIGNAL( sampleRateChanged() ),
 				this, SLOT( updateSampleRate() ) );
 
@@ -929,4 +929,4 @@ auto VstPluginKnob::getParameterText() const -> QString
 }
 
 } // namespace gui
-} // namespace lmms
+} // namespace HexStudio

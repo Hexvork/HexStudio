@@ -5,7 +5,7 @@
  * Copyright (c) 2008-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2006-2008 Javier Serrano Polo <jasp00/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -34,7 +34,7 @@
 #include "Clip.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 class AutomationTrack;
@@ -201,7 +201,7 @@ public:
 
 public slots:
 	void clear();
-	void objectDestroyed( lmms::jo_id_t );
+	void objectDestroyed( HexStudio::jo_id_t );
 	void flipY( int min, int max );
 	void flipY();
 	void flipX(int start = -1, int end = -1);
@@ -297,6 +297,6 @@ inline int POS(AutomationClip::TimemapIterator it)
 }
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_AUTOMATION_CLIP_H

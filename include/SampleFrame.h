@@ -4,7 +4,7 @@
  * Copyright (c) 2004-2009 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2024- Michael Gregorius
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -34,7 +34,7 @@
 #include <cmath>
 
 
-namespace lmms
+namespace HexStudio
 {
 
 class SampleFrame
@@ -227,6 +227,6 @@ inline void copyFromSampleFrames(float* target, const SampleFrame* source, size_
 	}
 }
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_SAMPLEFRAME_H

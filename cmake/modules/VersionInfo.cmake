@@ -134,7 +134,7 @@ ENDIF()
 
 
 MESSAGE("\n"
-	"Configuring ${PROJECT_NAME_UCASE}\n"
+	"Configuring ${CMAKE_PROJECT_NAME}\n"
 	"--------------------------\n"
 	"* Project version             : ${VERSION}\n"
 	"*   Major version             : ${VERSION_MAJOR}\n"

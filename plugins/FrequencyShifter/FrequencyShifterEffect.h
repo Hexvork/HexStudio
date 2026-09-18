@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2025 Lost Robot <r94231/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -36,7 +36,7 @@
 #include <numbers>
 #include <vector>
 
-namespace lmms
+namespace HexStudio
 {
 
 class FrequencyShifterEffect : public Effect
@@ -109,7 +109,7 @@ private:
 	FrequencyShifterControls m_controls;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_FREQUENCY_SHIFTER_EFFECT_H
 

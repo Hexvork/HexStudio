@@ -1,9 +1,9 @@
 /*
- * carlarack.cpp - Carla for LMMS (Rack)
+ * carlarack.cpp - Carla for HexStudio (Rack)
  *
  * Copyright (C) 2014-2018 Filipe Coelho <falktx@falktx.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,7 +28,7 @@
 #include "plugin_export.h"
 #include "InstrumentTrack.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -57,4 +57,4 @@ PLUGIN_EXPORT Plugin* lmms_plugin_main(Model* m, void*)
 }
 
 
-} // namespace lmms
+} // namespace HexStudio

@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2025 Dalton Messmer <messmer.dalton/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -35,7 +35,7 @@
 #include "LmmsTypes.h"
 #include "SampleFrame.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 //! Use when the number of channels is not known at compile time
@@ -621,6 +621,6 @@ constexpr void toPlanar(InterleavedBufferView<T, inputs> src,
 	}
 }
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_AUDIO_BUFFER_VIEW_H

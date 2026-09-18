@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -33,7 +33,7 @@
 #include "TempoSyncKnobModel.h"
 #include "LmmsTypes.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 namespace gui
@@ -212,6 +212,6 @@ private:
 
 } ;
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_ENVELOPE_AND_LFO_PARAMETERS_H

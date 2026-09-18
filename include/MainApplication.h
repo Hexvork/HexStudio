@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2017-2017 Tres Finocchiaro <tres.finocchiaro/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,6 +28,7 @@
 #include "lmmsconfig.h"
 
 #include <QApplication>
+#include <QElapsedTimer>
 
 #ifdef LMMS_BUILD_WIN32
 #include <windows.h>
@@ -35,7 +36,7 @@
 #endif
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -57,15 +58,25 @@ public:
 	bool win32EventFilter(MSG* msg, FilterResult* result);
 	bool nativeEventFilter(const QByteArray& eventType, void* message, FilterResult* result);
 #endif // LMMS_BUILD_WIN32
-	inline QString& queuedFile()
+	inline QString queuedFile() const
 	{
 	    return m_queuedFile;
 	}
+
+	inline void clearQueuedFile()
+	{
+		m_queuedFile.clear();
+	}
+
+	bool shouldHandleProjectFile(const QString& fileName);
+	void markProjectFileHandled(const QString& fileName);
 private:
 	QString m_queuedFile;
+	QString m_lastHandledProjectFile;
+	QElapsedTimer m_lastProjectFileEvent;
 };
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_MAIN_APPLICATION_H

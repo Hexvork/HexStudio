@@ -4,7 +4,7 @@
  * Copyright (c) 2006-2007 Javier Serrano Polo <jasp00/at/users.sourceforge.net>
  * Copyright (c) 2007-2009 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -30,7 +30,7 @@
 #include "CaptionMenu.h"
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -151,5 +151,5 @@ void AutomatableSlider::updateSlider()
 
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 

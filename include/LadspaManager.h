@@ -5,7 +5,7 @@
  *
  * Copyright (c) 2005-2008 Danny McRae <khjklujn@netscape.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -39,7 +39,7 @@
 #include "LmmsTypes.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 const float NOHINT = -99342.2243f;
@@ -347,6 +347,6 @@ private:
 } ;
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_LADSPA_MANAGER_H

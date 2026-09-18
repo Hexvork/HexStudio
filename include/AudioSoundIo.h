@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2015 Andrew Kelley <superjoe30@gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -36,7 +36,7 @@
 #include "AudioDevice.h"
 #include "AudioDeviceSetupWidget.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 namespace gui
@@ -135,7 +135,7 @@ private:
 };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HAVE_SOUNDIO
 

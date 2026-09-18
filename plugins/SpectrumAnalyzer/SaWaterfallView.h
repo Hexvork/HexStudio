@@ -2,7 +2,7 @@
  *
  * Copyright (c) 2019 Martin Pavelek <he29/dot/HS/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -30,13 +30,13 @@
 
 
 
-namespace lmms
+namespace HexStudio
 {
 class SaControls;
 class SaProcessor;
 }
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 class EffectControlDialog;
@@ -97,6 +97,6 @@ private:
 };
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // SAWATERFALLVIEW_H

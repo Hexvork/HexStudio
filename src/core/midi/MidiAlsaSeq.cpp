@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 #ifdef LMMS_HAVE_ALSA
 
 
-namespace lmms
+namespace HexStudio
 {
 
 const int EventPollTimeOut = 250;
@@ -98,8 +98,8 @@ MidiAlsaSeq::MidiAlsaSeq() :
 
 	snd_seq_start_queue( m_seqHandle, m_queueID, nullptr );
 	changeQueueTempo( Engine::getSong()->getTempo() );
-	connect( Engine::getSong(), SIGNAL(tempoChanged(lmms::bpm_t)),
-			this, SLOT(changeQueueTempo(lmms::bpm_t)), Qt::DirectConnection );
+	connect( Engine::getSong(), SIGNAL(tempoChanged(HexStudio::bpm_t)),
+			this, SLOT(changeQueueTempo(HexStudio::bpm_t)), Qt::DirectConnection );
 
 	// initial list-update
 	updatePortList();
@@ -694,6 +694,6 @@ void MidiAlsaSeq::updatePortList()
 
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HAVE_ALSA

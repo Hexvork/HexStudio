@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2020-2020 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -35,7 +35,7 @@
 
 #include <lv2/core/lv2.h>
 
-namespace lmms
+namespace HexStudio
 {
 
 /**
@@ -54,7 +54,7 @@ namespace lmms
 class Lv2Features
 {
 public:
-	//! Return if a feature is supported by LMMS
+	//! Return if a feature is supported by HexStudio
 	static bool isFeatureSupported(const char *featName);
 
 	Lv2Features();
@@ -83,7 +83,7 @@ private:
 };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HAVE_LV2
 

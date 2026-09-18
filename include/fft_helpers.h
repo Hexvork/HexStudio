@@ -4,7 +4,7 @@
  * Copyright (c) 2008-2012 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2019 Martin Pavelek <he29.HS/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -31,7 +31,7 @@
 #include <vector>
 #include <fftw3.h>
 
-namespace lmms
+namespace HexStudio
 {
 
 // NOTE: FFT_BUFFER_SIZE should be considered deprecated!
@@ -106,6 +106,6 @@ int LMMS_EXPORT compressbands(const float * _absspec_buffer, float * _compressed
 			int _num_old, int _num_new, int _bottom, int _top);
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_FFT_HELPERS_H

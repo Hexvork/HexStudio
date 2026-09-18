@@ -4,7 +4,7 @@
  * Copyright (c) 2014 Vesa Kivimäki <contact/dot/diizy/at/nbl/dot/fi>
  * Copyright (c) 2008-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -29,7 +29,7 @@
 #include "EffectControls.h"
 #include "AmplifierControlDialog.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 class AmplifierEffect;
@@ -64,6 +64,6 @@ private:
 	friend class AmplifierEffect;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_AMPLIFIER_CONTROLS_H

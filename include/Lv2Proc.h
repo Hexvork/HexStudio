@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2019-2022 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -45,7 +45,7 @@
 #include "TimePos.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 class PluginIssue;
@@ -115,10 +115,10 @@ public:
 	/*
 		utils for the run thread
 	*/
-	//! Copy values from the LMMS core (connected models, MIDI events, ...) into
+	//! Copy values from the HexStudio core (connected models, MIDI events, ...) into
 	//! the respective ports
 	void copyModelsFromCore();
-	//! Bring values from all ports to the LMMS core
+	//! Bring values from all ports to the HexStudio core
 	void copyModelsToCore();
 	/**
 	 * Copy buffer passed by the core into our ports
@@ -208,7 +208,7 @@ private:
 	void initMOptions(); //!< initialize m_options
 	void initPluginSpecificFeatures();
 
-	//! load a file in the plugin, but don't do anything in LMMS
+	//! load a file in the plugin, but don't do anything in HexStudio
 	void loadFileInternal(const QString &file);
 	//! allocate m_ports, fill all with metadata, and assign meaning of ports
 	void createPorts();
@@ -225,7 +225,7 @@ private:
 };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HAVE_LV2
 

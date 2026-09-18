@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -54,7 +54,7 @@ namespace
 	constexpr std::int32_t makeID(const char c[4]) { return c[0] | (c[1] << 8) | (c[2] << 16) | (c[3] << 24); }
 }
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -146,7 +146,7 @@ public:
 	{
 		if (!at)
 		{
-			// Keep LMMS responsive, for now the import runs
+			// Keep HexStudio responsive, for now the import runs
 			// in the main thread. This should probably be
 			// removed if that ever changes.
 			qApp->processEvents();
@@ -198,7 +198,7 @@ public:
 	smfMidiChannel* create(TrackContainer* tc, QString tn)
 	{
 		if (!it) {
-			// Keep LMMS responsive
+			// Keep HexStudio responsive
 			qApp->processEvents();
 			it = dynamic_cast<InstrumentTrack*>(Track::create(Track::Type::Instrument, tc));
 
@@ -405,7 +405,7 @@ bool MidiImport::readSMF(TrackContainer* tc)
 			}
 			else if (evt->is_note())
 			{
-				// LMMS does not currently support specifying the channel of a single note
+				// HexStudio does not currently support specifying the channel of a single note
 				// To be safe, put the notes from different channels on separate tracks so that no information is lost
 				smfMidiChannel* ch = chs[evt->chan + 16 * t].create(tc, trackName);
 				auto noteEvt = dynamic_cast<Alg_note_ptr>(evt);
@@ -414,7 +414,7 @@ bool MidiImport::readSMF(TrackContainer* tc)
 					ticks < 1 ? 1 : ticks,
 					noteEvt->get_start_time() * ticksPerBeat,
 					noteEvt->get_identifier(),
-					// Map from MIDI velocity to LMMS volume
+					// Map from MIDI velocity to HexStudio volume
 					noteEvt->get_loud() * (200.f / 127.f)
 				);
 				ch->addNote(n);
@@ -460,7 +460,7 @@ bool MidiImport::readSMF(TrackContainer* tc)
 					{
 						double cc = evt->get_real_value();
 						AutomatableModel* modelObject = nullptr;
-						// Some CC knobs correspond to specific things like pitch and volume, so in that case, set the lmms pitch/volume/etc knobs.
+						// Some CC knobs correspond to specific things like pitch and volume, so in that case, set the HexStudio pitch/volume/etc knobs.
 						// Otherwise, set the knob in the instrument track CC rack
 						switch (ccid)
 						{
@@ -592,4 +592,4 @@ void MidiImport::error()
 }
 
 
-} // namespace lmms
+} // namespace HexStudio

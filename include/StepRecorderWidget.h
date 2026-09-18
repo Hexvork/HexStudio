@@ -1,7 +1,7 @@
 /*
  * StepRecorderWidget.h - widget that provide gui markers for step recording
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of"the GNU General Public
@@ -28,7 +28,7 @@
 
 #include "TimePos.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 class StepRecorderWidget : public QWidget
@@ -90,9 +90,9 @@ private:
 	const int m_marginRight;
 
 signals:
-	void positionChanged(const lmms::TimePos & t);
+	void positionChanged(const HexStudio::TimePos & t);
 } ;
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_STEP_RECOREDER_WIDGET_H

@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2007-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -36,7 +36,7 @@
 #include "ModelVisitor.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 // simple way to map a property of a view to a model
@@ -424,7 +424,7 @@ private:
 
 signals:
 	void initValueChanged( float val );
-	void destroyed( lmms::jo_id_t id );
+	void destroyed( HexStudio::jo_id_t id );
 
 } ;
 
@@ -510,6 +510,6 @@ public:
 
 using AutomatedValueMap = QMap<AutomatableModel*, float>;
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_AUTOMATABLE_MODEL_H

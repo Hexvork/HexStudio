@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2008 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -29,7 +29,7 @@
 #include "PluginView.h"
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 class InstrumentTrackWindow;
@@ -61,7 +61,7 @@ public:
 
 
 
-//! Instrument view with fixed LMMS-default size
+//! Instrument view with fixed HexStudio-default size
 class LMMS_EXPORT InstrumentViewFixedSize : public InstrumentView
 {
 	QSize sizeHint() const override { return QSize(250, 250); }
@@ -73,6 +73,6 @@ public:
 } ;
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_INSTRUMENT_VIEW_H

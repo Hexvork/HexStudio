@@ -1,9 +1,9 @@
 /*
- * AudioDevice.h - base-class for audio-devices, used by LMMS audio engine
+ * AudioDevice.h - base-class for audio-devices, used by HexStudio audio engine
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 
 class QThread;
 
-namespace lmms
+namespace HexStudio
 {
 
 class AudioEngine;
@@ -100,6 +100,6 @@ private:
 	std::atomic_flag m_running = ATOMIC_FLAG_INIT;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_AUDIO_DEVICE_H

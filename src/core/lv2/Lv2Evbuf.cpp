@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2019-2020 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -36,7 +36,7 @@
 
 #include <lv2/atom/atom.h>
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -191,6 +191,6 @@ lv2_evbuf_write(LV2_Evbuf_Iterator* iter,
 }
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HAVE_LV2

@@ -4,7 +4,7 @@
  * Copyright (c) 2010-2016 jackmsr@openbsd.net
  * Copyright (c) 2016-2017 David Carlier <devnexen@gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -38,7 +38,7 @@
 #include "ConfigManager.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 AudioSndio::AudioSndio(bool& _success_ful, AudioEngine* _audioEngine)
@@ -184,6 +184,6 @@ void AudioSndio::setupWidget::saveSettings()
 }
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif	// LMMS_HAVE_SNDIO

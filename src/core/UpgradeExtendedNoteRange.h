@@ -1,7 +1,7 @@
 /*
  * UpgradeExtendedNoteRange.h - Upgrades the extended note range
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,7 +28,7 @@
 
 class QDomElement;
 
-namespace lmms
+namespace HexStudio
 {
 
 class UpgradeExtendedNoteRange
@@ -42,6 +42,6 @@ private:
 	QDomElement & m_domElement;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_UPGRADEEXTENDEDNOTERANGE_H

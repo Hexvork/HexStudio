@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -31,10 +31,10 @@
 #include "lmms_export.h"
 #include "LmmsTypes.h"
 
-namespace lmms
+namespace HexStudio
 {
 
-// note: a bar was erroneously called "tact" in older versions of LMMS
+// note: a bar was erroneously called "tact" in older versions of HexStudio
 const int DefaultTicksPerBar = 192;
 const int DefaultStepsPerBar = 16;
 const int DefaultBeatsPerBar = DefaultTicksPerBar / DefaultStepsPerBar;
@@ -146,6 +146,6 @@ private:
 } ;
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_TIME_POS_H

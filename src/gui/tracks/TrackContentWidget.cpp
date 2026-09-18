@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -44,7 +44,7 @@
 #include "ClipView.h"
 #include "TrackView.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 /*! Alternate between a darker and a lighter background color every 4 bars
@@ -80,8 +80,8 @@ TrackContentWidget::TrackContentWidget( TrackView * parent ) :
 	setAcceptDrops( true );
 
 	connect( parent->trackContainerView(),
-			SIGNAL( positionChanged( const lmms::TimePos& ) ),
-			this, SLOT( changePosition( const lmms::TimePos& ) ) );
+			SIGNAL( positionChanged( const HexStudio::TimePos& ) ),
+			this, SLOT( changePosition( const HexStudio::TimePos& ) ) );
 
 	// Update background if snap size changes
 	connect(getGUI()->songEditor()->m_editor->snappingModel(), &Model::dataChanged,
@@ -346,8 +346,8 @@ bool TrackContentWidget::canPasteSelection( TimePos clipPos, const QDropEvent* d
 {
 	const QMimeData * mimeData = de->mimeData();
 
-	// If the source of the DropEvent is the current instance of LMMS we don't allow pasting in the same bar
-	// if it's another instance of LMMS we allow it
+	// If the source of the DropEvent is the current instance of HexStudio we don't allow pasting in the same bar
+	// if it's another instance of HexStudio we allow it
 	return de->source()
 		? canPasteSelection( clipPos, mimeData )
 		: canPasteSelection( clipPos, mimeData, true );
@@ -812,4 +812,4 @@ void TrackContentWidget::setEmbossWidth(int c)
 void TrackContentWidget::setEmbossOffset(int c)
 { m_embossOffset = c; }
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

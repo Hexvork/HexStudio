@@ -3,8 +3,14 @@
  ********************/
 
 /* most foreground text items */
-QLabel, QTreeWidget, QListWidget, QGroupBox, QMenuBar, QCheckBox {
+QLabel, QTreeWidget, QListWidget, QMenuBar, QCheckBox {
 	color: #d1d8e4;
+}
+
+QGroupBox {
+	color: #d1d8e4;
+	background: transparent;
+	border: none;
 }
 
 QTreeView {
@@ -74,9 +80,11 @@ lmms--gui--AutomationEditor {
 /* text box */
 
 QLineEdit {
-	border-radius: 4px;
-	border: 1px;
+	border-radius: 6px;
+	border: 1px solid #444444;
 	background: #101213;
+	padding: 4px 10px;
+	color: #d1d8e4;
 }
 
 QLineEdit:read-only {
@@ -87,7 +95,8 @@ QLineEdit:read-only {
 /* text box when it wants text */
 
 QLineEdit:focus {
-	border: 1px solid #0bd556;
+	border: 2px solid #0bd556;
+	background: #141616;
 }
 
 /* Set color and selection background color for various inputs.
@@ -99,14 +108,19 @@ QTextEdit, QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focu
 }
 
 QToolTip {
-	border-radius: 4px;
+	border-radius: 8px;
 	background: #040506;
 	color: #d1d8e4;
+	border: 1px solid #3A3A3A;
+	padding: 6px 10px;
 }
 
 lmms--gui--TextFloat, lmms--gui--SimpleTextFloat {
 	background: #040506;
 	color: #d1d8e4;
+	border-radius: 8px;
+	border: 1px solid #3A3A3A;
+	padding: 4px 8px;
 }
 
 
@@ -119,6 +133,8 @@ QSplashScreen QLabel {
 QMenu {
 	border-top: 2px solid #08993E;
 	background-color: #15191c;
+	border-radius: 8px;
+	padding: 6px;
 }
 
 QMenu::separator {
@@ -130,8 +146,10 @@ QMenu::separator {
 
 QMenu::item {
 	color: #d1d8e4;
-	padding: 2px 35px 2px 23px;
-	margin: 3px 0px 3px 0px;
+	padding: 6px 36px 6px 28px;
+	margin: 3px 4px;
+	border-radius: 5px;
+	min-height: 18px;
 }
 
 QMenu::item:selected {
@@ -154,7 +172,7 @@ QMenu::indicator {
 	height: 16;
 	opacity: 0;
 	border: 1px solid #101213;
-	border-radius: 2px;
+	border-radius: 4px;
 	background-color: #101213;
 }
 
@@ -229,6 +247,10 @@ lmms--gui--TabWidget {
 
 lmms--gui--GroupBox {
 	background-color: #262b30;
+	border: none;
+	border-radius: 10px;
+	margin-top: 10px;
+	padding: 6px;
 }
 
 /* main toolbar oscilloscope - can have transparent bg now */
@@ -282,8 +304,8 @@ QScrollBar::add-page:vertical:pressed, QScrollBar::sub-page:vertical:pressed {
 QScrollBar::handle:horizontal {
 	background: #5d6b77;
 	border: none;
-	border-radius: 4px;
-	min-width: 24px;
+	border-radius: 8px;
+	min-width: 28px;
 }
 
 QScrollBar::handle:horizontal:hover {
@@ -297,8 +319,8 @@ QScrollBar::handle:horizontal:pressed {
 QScrollBar::handle:vertical {
 	background: #5d6b77;
 	border: none;
-	border-radius: 4px;
-	min-height: 24px;
+	border-radius: 8px;
+	min-height: 28px;
 }
 
 QScrollBar::handle:vertical:hover {
@@ -318,7 +340,7 @@ QScrollBar::handle:horizontal:disabled, QScrollBar::handle:vertical:disabled  {
 lmms--gui--EffectRackView QScrollBar::handle:vertical:disabled  {
 	background: #3f4750;
 	border: none;
-	border-radius: 4px;
+	border-radius: 8px;
 }
 
 /* arrow buttons */
@@ -390,9 +412,9 @@ lmms--gui--TrackView > QWidget {
 
 QPushButton#btn {
 	color: #d1d8e4;
-	padding: 2 4;
+	padding: 4px 8px;
 	border: 1 solid #000;
-	border-radius: 3;
+	border-radius: 6px;
 	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255, 255, 255, 20%), stop:0.1 rgba(255, 255, 255, 4%), stop:0.9 rgba(0, 0, 0, 4%), stop:1 rgba(0, 0, 0, 40%));
 }
 
@@ -462,7 +484,7 @@ lmms--gui--TrackOperationsWidget QPushButton {
 	border: 1 solid #080b12;
 	border-top: 1 solid #0e1218;
 	border-bottom: 1 solid #03060b;
-	border-radius: 2;
+	border-radius: 5px;
 	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(255, 255, 255, 20%), stop:0.1 rgba(255, 255, 255, 2%), stop:0.9 rgba(0, 0, 0, 2%), stop:1 rgba(0, 0, 0, 40%));
 }
 
@@ -585,9 +607,9 @@ lmms--gui--SetupDialog QScrollArea {
 lmms--gui--EffectControlDialog QGroupBox {
 	background: #262b30;
 	margin-top: 1ex;
-	padding: 10px 2px 1px;
-	border-radius: 4px;
-	border: none;
+	padding: 12px 4px 2px;
+	border-radius: 10px;
+	border: 1px solid #3A3A3A;
 }
 
 /* the inner box titles when present (channel 1, channel 2...) */
@@ -597,9 +619,9 @@ lmms--gui--EffectControlDialog QGroupBox::title {
 	subcontrol-position: top center;
 	background: #262b30;
 	color: #d1d8e4;
-	border-radius: 2px;
+	border-radius: 6px;
 	border: none;
-	padding: 2px 1px;
+	padding: 3px 10px;
 }
 
 /* main toolbar */
@@ -626,10 +648,10 @@ QToolBar::separator {
 
 QToolButton, QToolButton::menu-button {
 	margin: 1px;
-	padding: 2px 2px 2px 2px;
+	padding: 3px 5px;
 	border-top: 1px solid #778394;
 	border-bottom: 1px solid #1e2226;
-	border-radius: 2px;
+	border-radius: 6px;
 	background: qlineargradient(spread:reflect, x1:0, y1:0, x2:0, y2:1 stop:0 #636c7a, stop:1 #343840);
 	font-size:10px;
 	color: #fff;
@@ -638,20 +660,20 @@ QToolButton, QToolButton::menu-button {
 QToolButton:hover {
 	border-top: 1px solid #909eb3;
 	border-bottom: 1px solid #1e2226;
-	border-radius: 2px;
+	border-radius: 6px;
 	background: qlineargradient(spread:reflect, x1:0, y1:0, x2:0, y2:1, stop:0 #7c8799, stop:1 #343840)
 }
 
 QToolButton:hover:checked {
 	border: 2px solid #343840;
-	border-radius: 2px;
+	border-radius: 6px;
 	background: qlineargradient(spread:reflect, x1:0, y1:0, x2:0, y2:1, stop:0 #292d33, stop:1 #22262c)
 }
 
 QToolButton:pressed {
 	border-top: 1px solid #778394;
 	border-bottom: 1px solid #1e2226;
-	border-radius: 2px;
+	border-radius: 6px;
 	background: qlineargradient(spread:reflect, x1:0, y1:0, x2:0, y2:1, stop:0 #636c7a, stop:1 #262b30);
 }
 
@@ -685,25 +707,26 @@ lmms--gui--TrackLabelButton {
 	border: 1px solid #3B424A;
 	font-size: 11px;
 	font-weight: normal;
-	padding: 2px 1px;
+	padding: 4px 3px;
+	border-radius: 6px;
 }
 
 lmms--gui--TrackLabelButton:hover {
 	background: #3B424A;
 	border: 1px solid #515B66;
-	border-radius: none;
+	border-radius: 6px;
 }
 
 lmms--gui--TrackLabelButton:pressed {
 	background: #262B30;
-	border-radius: none;
+	border-radius: 6px;
 }
 
 lmms--gui--TrackLabelButton:checked {
 	border: 1px solid #485059;
 	background: #1C1F24;
 	background-image: url("resources:track_shadow_p.png");
-	border-radius: none;
+	border-radius: 6px;
 }
 
 lmms--gui--TrackLabelButton:checked:pressed {
@@ -749,11 +772,12 @@ lmms--gui--SideBar QToolButton:checked {
 lmms--gui--PluginDescWidget {
 	border-top: 1px solid #3E474F;
 	border-bottom: 1px solid #101314;
-	border-radius: 2px;
+	border-radius: 8px;
 	background-color: qlineargradient(spread:reflect, x1:0, y1:0, x2:0, y2:1, stop:0 #2E343B, stop:1 #1E2326);
 	color: #d1d8e4;
 	font-weight: bold;
-	margin: 0px;
+	margin: 2px;
+	padding: 4px;
 }
 
 lmms--gui--PluginDescWidget:hover {
@@ -921,7 +945,7 @@ lmms--gui--SubWindow > QPushButton:hover{
 	border-width: 1px;
 	border-color: rgba( 0, 0, 0, 20% );
 	border-style: solid;
-	border-radius: 2px;
+	border-radius: 6px;
 }
 
 /* Instrument */

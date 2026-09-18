@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2014 Lukas W <lukaswhl/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -59,7 +59,7 @@
 #include <unistd.h>
 #endif
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -91,7 +91,7 @@ GuiApplication::GuiApplication()
 	// Immediately register our SIGINT handler
 	createSocketNotifier();
 
-	// prompt the user to create the HexStudio working directory (e.g. ~/Documents/lmms) if it doesn't exist
+	// prompt the user to create the HexStudio working directory (e.g. ~/Documents/HexStudio) if it doesn't exist
 	if ( !ConfigManager::inst()->hasWorkingDir() &&
 		QMessageBox::question( nullptr,
 				tr( "Working directory" ),
@@ -106,6 +106,7 @@ GuiApplication::GuiApplication()
 	QDir::addSearchPath("artwork", ConfigManager::inst()->themeDir());
 	QDir::addSearchPath("artwork", ConfigManager::inst()->defaultThemeDir());
 	QDir::addSearchPath("artwork", ":/artwork");
+	QApplication::setWindowIcon(embed::getIconPixmap("icon"));
 
 	auto lmmsstyle = new LmmsStyle();
 	QApplication::setStyle(lmmsstyle);
@@ -123,6 +124,11 @@ GuiApplication::GuiApplication()
 	// Show splash screen
 	QSplashScreen splashScreen( embed::getIconPixmap( "splash" ) );
 	splashScreen.setFixedSize(splashScreen.pixmap().size());
+	if (splashScreen.pixmap().isNull())
+	{
+		splashScreen.setPixmap(embed::getIconPixmap("icon").scaled(420, 420, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+		splashScreen.setFixedSize(splashScreen.pixmap().size());
+	}
 	splashScreen.show();
 
 	QHBoxLayout layout;
@@ -148,7 +154,7 @@ GuiApplication::GuiApplication()
 	connect(Engine::inst(), SIGNAL(initProgress(const QString&)), 
 		this, SLOT(displayInitProgress(const QString&)));
 
-	// Init central engine which handles all components of LMMS
+	// Init central engine which handles all components of HexStudio
 	Engine::init(false);
 
 	s_instance = this;
@@ -326,4 +332,4 @@ QFont GuiApplication::getWin32SystemFont()
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio

@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2025 Keratin
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -27,7 +27,7 @@
 #include "embed.h"
 #include "plugin_export.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 extern "C"
@@ -40,7 +40,7 @@ Plugin::Descriptor PLUGIN_EXPORT oscilloscope_plugin_descriptor =
 	"Keratin <3",
 	0x0100,
 	Plugin::Type::Effect,
-	new PixmapLoader("lmms-plugin-logo"),
+	new PixmapLoader("HexStudio-plugin-logo"),
 	nullptr,
 	nullptr,
 };
@@ -72,4 +72,4 @@ Effect::ProcessStatus Oscilloscope::processImpl(SampleFrame* buffer, const f_cnt
 
 
 
-} // namespace lmms
+} // namespace HexStudio

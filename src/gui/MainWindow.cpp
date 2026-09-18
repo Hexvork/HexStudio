@@ -1,9 +1,9 @@
 /*
- * MainWindow.cpp - implementation of LMMS-main-window
+ * MainWindow.cpp - implementation of HexStudio-main-window
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,6 +32,7 @@
 #include <QMdiArea>
 #include <QMenuBar>
 #include <QMessageBox>
+#include <QScopedValueRollback>
 #include <QShortcut>
 #include <QSplitter>
 
@@ -62,6 +63,7 @@
 #include "ProjectRenderer.h"
 #include "RecentProjectsMenu.h"
 #include "RemotePluginBase.h"
+#include "RuntimeLog.h"
 #include "SetupDialog.h"
 #include "SideBar.h"
 #include "SongEditor.h"
@@ -75,14 +77,16 @@
 #include "lmmsversion.h"
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
 MainWindow::MainWindow() :
 	m_workspace( nullptr ),
+	m_finalized( false ),
 	m_toolsMenu( nullptr ),
 	m_autoSaveTimer( this ),
+	m_openProjectDialogActive( false ),
 	m_viewMenu( nullptr ),
 	m_metronomeToggle( 0 ),
 	m_session( SessionState::Normal )
@@ -111,7 +115,7 @@ MainWindow::MainWindow() :
 	sideBar->appendTab( new PluginBrowser( splitter ) );
 	emit initProgress(tr("Preparing file browsers"));
 
-	sideBar->appendTab(new FileBrowser(FileBrowser::Type::Favorites, ConfigManager::inst()->favoriteItems().join("*"), FileItem::defaultFilters(), "My Favorites",
+	sideBar->appendTab(new FileBrowser(FileBrowser::Type::Favorites, ConfigManager::inst()->favoriteItems().join("*"), FileItem::defaultFilters(), tr("My Favorites"),
 		embed::getIconPixmap("star").transformed(QTransform().rotate(90)), splitter, false, "", ""));
 
 	sideBar->appendTab(new FileBrowser(FileBrowser::Type::Normal,
@@ -263,6 +267,12 @@ MainWindow::~MainWindow()
 
 void MainWindow::finalize()
 {
+	if( m_finalized )
+	{
+		return;
+	}
+	m_finalized = true;
+
 	resetWindowTitle();
 	setWindowIcon( embed::getIconPixmap( "icon_small" ) );
 
@@ -501,6 +511,7 @@ void MainWindow::finalize()
 	getGUI()->pianoRoll()->parentWidget()->hide();
 	getGUI()->songEditor()->parentWidget()->move(5, 5);
 	getGUI()->songEditor()->parentWidget()->show();
+	normalizeProjectWindowStack();
 
 	// reset window title every time we change the state of a subwindow to show the correct title
 	for( const QMdiSubWindow * subWindow : workspace()->subWindowList() )
@@ -538,6 +549,15 @@ void MainWindow::addSpacingToToolBar( int _size )
 
 SubWindow* MainWindow::addWindowedWidget(QWidget *w, Qt::WindowFlags windowFlags)
 {
+	if( w )
+	{
+		auto* existingWindow = qobject_cast<SubWindow*>( w->parentWidget() );
+		if( existingWindow && existingWindow->mdiArea() == m_workspace )
+		{
+			return existingWindow;
+		}
+	}
+
 	// wrap the widget in our own *custom* window that patches some errors in QMdiSubWindow
 	auto win = new SubWindow(m_workspace->viewport(), windowFlags);
 	connect(this, &MainWindow::detachAllSubWindows, win, &SubWindow::setDetached);
@@ -559,6 +579,78 @@ SubWindow* MainWindow::addWindowedWidget(QWidget *w, Qt::WindowFlags windowFlags
 
 	m_workspace->addSubWindow(win);
 	return win;
+}
+
+
+void MainWindow::normalizeProjectWindowStack()
+{
+	const auto gui = getGUI();
+	if (!gui || !m_workspace)
+	{
+		return;
+	}
+
+	const QList<QWidget*> orderedWindows = {
+		gui->songEditor(),
+		gui->patternEditor(),
+		gui->pianoRoll(),
+		gui->automationEditor(),
+		gui->mixerView(),
+		gui->getControllerRackView(),
+		gui->getProjectNotes(),
+		gui->getMicrotunerConfig(),
+	};
+
+	for (auto* window : orderedWindows)
+	{
+		if (!window)
+		{
+			continue;
+		}
+
+		auto* subWindow = qobject_cast<QMdiSubWindow*>(window->parentWidget());
+		if (subWindow && subWindow->isVisible())
+		{
+			subWindow->raise();
+		}
+	}
+
+	RuntimeLog::info(QStringLiteral("WINDOW_STACK_NORMALIZED"), QStringLiteral("Project windows ordered"));
+
+	// The workspace has no settled size while a project is still being opened, so the
+	// placement can only happen once the layout has caught up with the restored windows.
+	QTimer::singleShot(0, this, [this, songEditor = gui->songEditor()] {
+		centerProjectWindow(songEditor, 0.7);
+	});
+}
+
+
+void MainWindow::centerProjectWindow(QWidget* window, qreal sizeFactor)
+{
+	if (!m_workspace || !window)
+	{
+		return;
+	}
+
+	auto* subWindow = qobject_cast<SubWindow*>(window->parentWidget());
+	if (!subWindow || subWindow->mdiArea() != m_workspace)
+	{
+		return;
+	}
+
+	if (subWindow->isMaximized())
+	{
+		subWindow->showNormal();
+	}
+
+	const QSize area = m_workspace->viewport()->size();
+	// Qt clamps this to whatever the child widget allows, so centre on the size the
+	// window ends up with rather than the size we asked for.
+	subWindow->resize(QSize{static_cast<int>(area.width() * sizeFactor),
+				static_cast<int>(area.height() * sizeFactor)});
+	subWindow->move(qMax(0, (area.width() - subWindow->width()) / 2),
+			qMax(0, (area.height() - subWindow->height()) / 2));
+	subWindow->raise();
 }
 
 
@@ -665,40 +757,55 @@ void MainWindow::clearKeyModifiers()
 
 void MainWindow::saveWidgetState(QWidget* w, QDomElement& de)
 {
-	// TODO: Only use one of these
 	auto win = qobject_cast<SubWindow*>(w);
 	if (!win)
 	{
-		// Fall back on parent
 		win = qobject_cast<SubWindow*>(w->parentWidget());
-		if (!win)
-		{
-			// Still could not find the window - soft fail
-			return;
-		}
 	}
 
-	de.setAttribute("visible", bool{win->widget() && win->widget()->isVisible()});
-	de.setAttribute("maximized", win->isMaximized());
+	if (win)
+	{
+		de.setAttribute("visible", bool{win->widget()->isVisible()});
+		de.setAttribute("maximized", win->isMaximized());
 
-	QRect normalGeometry = win->getTrueNormalGeometry();
+		const QRect normalGeometry = win->getTrueNormalGeometry();
+		de.setAttribute("x", normalGeometry.x());
+		de.setAttribute("y", normalGeometry.y() );
+		de.setAttribute("width", normalGeometry.width());
+		de.setAttribute("height", normalGeometry.height());
+		return;
+	}
+
+	// Views that were promoted to real top-level windows (the mixer, the controller
+	// rack) carry Qt::Window but have no SubWindow wrapper, so their own frame holds
+	// the state. Anything else is a plain child widget, and persisting a frame rect
+	// for it makes the restore path force-show widgets that were never windows.
+	if (!(w->windowFlags() & Qt::Window))
+	{
+		return;
+	}
+
+	de.setAttribute("visible", w->isVisible());
+	de.setAttribute("maximized", w->isMaximized());
+	const QRect normalGeometry = w->normalGeometry().isValid() ? w->normalGeometry() : w->geometry();
 	de.setAttribute("x", normalGeometry.x());
-	de.setAttribute("y", normalGeometry.y() );
+	de.setAttribute("y", normalGeometry.y());
 	de.setAttribute("width", normalGeometry.width());
 	de.setAttribute("height", normalGeometry.height());
 }
 
 void MainWindow::restoreWidgetState(QWidget* w, const QDomElement& de)
 {
-	// TODO: Only use one of these
 	auto win = qobject_cast<SubWindow*>(w);
 	if (!win)
 	{
-		// Fall back on parent
 		win = qobject_cast<SubWindow*>(w->parentWidget());
+	}
 
-		// Still could not find the window - soft fail
-		if (!win) { return; }
+	QWidget* stateWindow = win ? static_cast<QWidget*>(win) : w;
+	if (!win && !(stateWindow->windowFlags() & Qt::Window))
+	{
+		return;
 	}
 
 	const auto normalGeometry = QRect{
@@ -708,20 +815,23 @@ void MainWindow::restoreWidgetState(QWidget* w, const QDomElement& de)
 		de.attribute("height").toInt(),
 	};
 
-	// First restore the window, as attempting to resize a maximized window can cause graphical glitches.
-	win->setWindowState(win->windowState() & ~(Qt::WindowMaximized | Qt::WindowMinimized));
+	stateWindow->setWindowState(stateWindow->windowState() & ~(Qt::WindowMaximized | Qt::WindowMinimized));
 
-	// Then resize it. `QWidget::setGeometry` adjusts the size if it is invalid / under the minimum size.
-	win->setGeometry(normalGeometry);
+	stateWindow->setGeometry(normalGeometry);
 
-	// Set the window to its correct "maximized?" state.
-	auto winState = win->windowState();
+	auto winState = stateWindow->windowState();
 	winState.setFlag(Qt::WindowMaximized, de.attribute("maximized").toInt());
-	win->setWindowState(winState);
+	stateWindow->setWindowState(winState);
 
 	if (const auto visible = de.attribute("visible"); !visible.isEmpty())
 	{
-		win->setVisible(visible.toInt());
+		stateWindow->setVisible(visible.toInt());
+		if (visible.toInt() && !win)
+		{
+			RuntimeLog::info(QStringLiteral("WINDOW_RESTORED"),
+				QLatin1String{stateWindow->metaObject()->className()} + QStringLiteral(" \"")
+					+ stateWindow->windowTitle() + QLatin1Char{'"'});
+		}
 	}
 }
 
@@ -735,7 +845,9 @@ void MainWindow::createNewProject()
 {
 	if( mayChangeProject(true) )
 	{
+		RuntimeLog::info(QStringLiteral("PROJECT_NEW"), QStringLiteral("New project requested"));
 		Engine::getSong()->createNewProject();
+		normalizeProjectWindowStack();
 	}
 }
 
@@ -744,20 +856,29 @@ void MainWindow::createNewProject()
 
 void MainWindow::openProject()
 {
+	if( m_openProjectDialogActive )
+	{
+		return;
+	}
+
+	QScopedValueRollback<bool> dialogGuard( m_openProjectDialogActive, true );
+
 	if( mayChangeProject(false) )
 	{
 		FileDialog ofd( this, tr( "Open Project" ), "", tr( "HexStudio (*.mmp *.mmpz)" ) );
 
 		ofd.setDirectory( ConfigManager::inst()->userProjectsDir() );
-		ofd.setFileMode( FileDialog::ExistingFiles );
+		ofd.setFileMode( FileDialog::ExistingFile );
 		if( ofd.exec () == QDialog::Accepted &&
 						!ofd.selectedFiles().isEmpty() )
 		{
 			Song *song = Engine::getSong();
+			const QString fileName = ofd.selectedFiles()[0];
 
 			song->stop();
 			setCursor( Qt::WaitCursor );
-			song->loadProject( ofd.selectedFiles()[0] );
+			RuntimeLog::info(QStringLiteral("PROJECT_OPEN_DIALOG_ACCEPTED"), fileName);
+			song->loadProjectOnce(fileName);
 			setCursor( Qt::ArrowCursor );
 		}
 	}
@@ -907,7 +1028,7 @@ void MainWindow::help()
 				  tr( "Currently there's no help "
 						  "available in HexStudio.\n"
 						  "Please visit "
-						  "https://github.com/Hexvork/lmms "
+						  "https://github.com/Hexvork/HexStudio "
 						  "for documentation on HexStudio." ),
 				  QMessageBox::Ok );
 }
@@ -919,7 +1040,22 @@ void MainWindow::toggleWindow( QWidget *window, bool forceShow )
 {
 	// All "windows" should be inside a SubWindow, because the use of activeSubWindow() depends on it
 	auto parent = dynamic_cast<QMdiSubWindow*>(window->parentWidget());
-	if (parent == nullptr) { return; }
+	if (parent == nullptr)
+	{
+		if (forceShow || window->isHidden() || !window->isActiveWindow())
+		{
+			window->show();
+			window->raise();
+			window->activateWindow();
+			if (window->isEnabled()) { window->setFocus(); }
+		}
+		else
+		{
+			window->hide();
+			refocus();
+		}
+		return;
+	}
 
 	if( forceShow ||
 		m_workspace->activeSubWindow() != parent ||
@@ -1078,22 +1214,6 @@ void MainWindow::updateViewMenu()
 				tr( "Fullscreen" ) + "\tF11",
 				this, SLOT(toggleFullscreen())
 		);
-
-	m_viewMenu->addSeparator();
-
-	auto detachAllAction = m_viewMenu->addAction(embed::getIconPixmap("detach"),
-		tr("Detach all subwindows"),
-		this, [this](){ setAllSubWindowsDetached(true); },
-		QKeySequence{Qt::CTRL | Qt::SHIFT | Qt::Key_D}
-	);
-	auto attachAllAction = m_viewMenu->addAction(embed::getIconPixmap("detach"),
-		tr("Attach all subwindows"),
-		this, [this](){ setAllSubWindowsDetached(false); },
-		QKeySequence{Qt::CTRL | Qt::ALT | Qt::SHIFT | Qt::Key_D}
-	);
-
-	detachAllAction->setShortcutContext(Qt::ApplicationShortcut);
-	attachAllAction->setShortcutContext(Qt::ApplicationShortcut);
 
 	m_viewMenu->addSeparator();
 
@@ -1408,7 +1528,7 @@ void MainWindow::showTool( QAction * _idx )
 void MainWindow::browseHelp()
 {
 	// file:// alternative for offline help
-	QString url = "https://lmms.io/documentation/";
+	QString url = "https://HexStudio.io/documentation/";
 	QDesktopServices::openUrl( url );
 	// TODO: Handle error
 }
@@ -1722,4 +1842,4 @@ void MainWindow::MovableQMdiArea::mouseReleaseEvent(QMouseEvent* event)
 	m_isBeingMoved = false;
 }
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

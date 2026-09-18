@@ -1,10 +1,10 @@
 /*
- * VstSyncController.h - type declarations needed for VST to lmms host sync
+ * VstSyncController.h - type declarations needed for VST to HexStudio host sync
  *
  * Copyright (c) 2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2013 Mike Choi <rdavidian71/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -31,7 +31,7 @@
 #include "SharedMemory.h"
 #include "VstSyncData.h"  // IWYU pragma: keep
 
-namespace lmms
+namespace HexStudio
 {
 
 class VstSyncController : public QObject
@@ -59,6 +59,6 @@ private:
 };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_VST_SYNC_CONTROLLER_H

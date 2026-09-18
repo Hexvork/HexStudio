@@ -1,9 +1,9 @@
 /*
- * LocklessRingBuffer.h - LMMS wrapper for a lockless ringbuffer library
+ * LocklessRingBuffer.h - HexStudio wrapper for a lockless ringbuffer library
  *
  * Copyright (c) 2019 Martin Pavelek <he29/dot/HS/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 
 #include "LmmsTypes.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 //! A convenience layer for a realtime-safe and thread-safe multi-reader ringbuffer
@@ -88,6 +88,6 @@ private:
 };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_LOCKLESS_RING_BUFFER_H

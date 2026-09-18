@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2018-2024 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -44,7 +44,7 @@
 #include "PluginIssue.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -298,7 +298,7 @@ void Lv2Manager::initPlugins()
 		}
 	}
 
-	// TODO: might be better in the LMMS core
+	// TODO: might be better in the HexStudio core
 	if(ConfigManager::enableBlockedPlugins())
 	{
 		qWarning() <<
@@ -368,6 +368,6 @@ bool Lv2Manager::isSubclassOf(const LilvPluginClass* clvss, const char* uriStr)
 }
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HAVE_LV2

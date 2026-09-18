@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2020 Martin Pavelek <he29.HS/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -29,7 +29,7 @@
 #include "ComboBoxModel.h"
 #include "JournallingObject.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 class LMMS_EXPORT Microtuner : public Model, public JournallingObject
@@ -72,6 +72,6 @@ private:
 
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_MICROTUNER_H

@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2018-2023 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -40,7 +40,7 @@
 #include "plugin_export.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -210,7 +210,7 @@ gui::PluginView* Lv2Instrument::instantiateView(QWidget *parent)
 
 void Lv2Instrument::updatePitchRange()
 {
-	qDebug() << "Lmms: Cannot update pitch range for lv2 plugin:"
+	qDebug() << "HexStudio: Cannot update pitch range for lv2 plugin:"
 				"not implemented yet";
 }
 
@@ -330,4 +330,4 @@ PLUGIN_EXPORT Plugin *lmms_plugin_main(Model *_parent, void *_data)
 }
 
 
-} // namespace lmms
+} // namespace HexStudio

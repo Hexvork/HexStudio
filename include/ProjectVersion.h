@@ -4,7 +4,7 @@
  * Copyright (c) 2007 Javier Serrano Polo <jasp00/at/users.sourceforge.net>
  * Copyright (c) 2015 Tres Finocchiaro <tres.finocchiaro/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -31,7 +31,7 @@
 
 #include <limits>
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -79,6 +79,6 @@ inline bool operator==(const ProjectVersion & v1, const ProjectVersion & v2) { r
 inline bool operator!=(const ProjectVersion & v1, const ProjectVersion & v2) { return ProjectVersion::compare(v1, v2) != 0; }
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_PROJECT_VERSION_H

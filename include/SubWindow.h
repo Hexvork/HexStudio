@@ -5,7 +5,7 @@
  *
  * Copyright (c) 2015 Colin Wallace <wallace.colin.a@gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -37,7 +37,7 @@ class QLabel;
 class QPushButton;
 class QWidget;
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -46,7 +46,7 @@ namespace lmms::gui
  * 
  *  Because of a bug in the QMdiSubWindow class to save the right position and size
  *  of a subwindow in a project and because of the inability
- *  for customizing the title bar appearance, lmms implements its own subwindow
+ *  for customizing the title bar appearance, HexStudio implements its own subwindow
  *  class.
  */
 class LMMS_EXPORT SubWindow : public QMdiSubWindow
@@ -90,6 +90,7 @@ protected:
 	void paintEvent(QPaintEvent* pe) override;
 	void changeEvent(QEvent* event) override;
 	void showEvent(QShowEvent* e) override;
+	void hideEvent(QHideEvent* e) override;
 	bool eventFilter(QObject* obj, QEvent* event) override;
 
 signals:
@@ -111,9 +112,12 @@ private:
 	QGraphicsDropShadowEffect * m_shadow;
 	bool m_hasFocus;
 	bool m_isDetachable;
+	bool m_loggedVisible;
+	bool m_suppressVisibilityLog;
 
 	static void elideText( QLabel *label, QString text );
 	void adjustTitleBar();
+	QString logTitle() const;
 
 private slots:
 	void focusChanged( QMdiSubWindow * subWindow );
@@ -121,6 +125,6 @@ private slots:
 
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_SUBWINDOW_H

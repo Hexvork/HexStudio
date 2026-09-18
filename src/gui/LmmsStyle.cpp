@@ -1,10 +1,10 @@
 /*
- * LmmsStyle.cpp - the graphical style used by LMMS to create a consistent
+ * LmmsStyle.cpp - the graphical style used by HexStudio to create a consistent
  *				  interface
  *
  * Copyright (c) 2007-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -40,7 +40,7 @@
 #include "TextFloat.h"
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -377,7 +377,7 @@ int LmmsStyle::pixelMetric( PixelMetric _metric, const QStyleOption * _option,
 			return 2;
 
 		case QStyle::PM_TitleBarHeight:
-			return 24;
+			return 34;
 
 		default:
 			return QProxyStyle::pixelMetric( _metric, _option, _widget );
@@ -426,4 +426,4 @@ void LmmsStyle::hoverColors( bool sunken, bool hover, bool active, QColor& color
 }
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

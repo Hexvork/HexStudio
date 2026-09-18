@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2014 Lukas W <lukaswhl/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -34,7 +34,7 @@
 #include "SampleDecoder.h"
 #include "FileDialog.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -126,6 +126,7 @@ QString FileDialog::getOpenFileName(QWidget *parent,
 									QString *selectedFilter)
 {
 	FileDialog dialog(parent, caption, directory, filter);
+	dialog.setFileMode(QFileDialog::ExistingFile);
 	if (selectedFilter && !selectedFilter->isEmpty())
 		dialog.selectNameFilter(*selectedFilter);
 	if (dialog.exec() == QDialog::Accepted) {
@@ -197,4 +198,4 @@ QString FileDialog::openWaveformFile(const QString& previousFile)
 }
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

@@ -4,7 +4,7 @@
  * 
  * Copyright (c) 2026 Fawn Sannar <rubiefawn/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  * 
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -51,7 +51,7 @@
 	#endif
 #endif
 
-namespace lmms
+namespace HexStudio
 {
 
 //! @brief Platform-dependent minimum amount of padding between objects to prevent false cache sharing.
@@ -74,7 +74,7 @@ inline constexpr std::size_t hardware_destructive_interference_size =
 	32;
 #else
 	64;
-	#warning Defaulting to 64 for lmms::hardware_destructive_interference_size for this architecture. This may be incorrect.
+	#warning Defaulting to 64 for HexStudio::hardware_destructive_interference_size for this architecture. This may be incorrect.
 #endif
 
 
@@ -98,7 +98,7 @@ inline void busyWaitHint()
 	asm volatile ("pause");
 #else
 	// TODO LMMS_HOST_PPC*
-	#warning lmms::busyWaitHint() is not implemented on this architecture and will have no effect. Performance may suffer.
+	#warning HexStudio::busyWaitHint() is not implemented on this architecture and will have no effect. Performance may suffer.
 #endif
 }
 
@@ -134,7 +134,7 @@ inline void disableDenormals()
 	#elif defined(_MSC_VER) && defined(LMMS_HOST_ARM32)
 		// https://learn.microsoft.com/en-us/windows/arm/arm32-to-arm64
 		// https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features
-		#warning MSVC for ARM32 is deprecated. lmms::disableDenormals() is not implemented and will have no effect.
+		#warning MSVC for ARM32 is deprecated. HexStudio::disableDenormals() is not implemented and will have no effect.
 	#elif defined(LMMS_HOST_ARM64)
 		// https://developer.arm.com/documentation/ddi0601/2026-03/AArch64-Registers/FPCR--Floating-point-Control-Register
 		std::uint64_t fpcr;
@@ -154,10 +154,10 @@ inline void disableDenormals()
 	// This is possible for SIMD instructions by setting bit 111 of the
 	// VSCR register (a.k.a. the "NJ" flag), but there doesn't appear to
 	// be an equivalent for scalar instructions?
-	#warning lmms::disableDenormals() is not implemented on this architecture and will have no effect. Performance may suffer.
+	#warning HexStudio::disableDenormals() is not implemented on this architecture and will have no effect. Performance may suffer.
 #endif
 }
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HARDWARE_H

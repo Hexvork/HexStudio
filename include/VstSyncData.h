@@ -1,10 +1,10 @@
 /*
- * VstSyncData.h - type declarations needed for VST to lmms host sync
+ * VstSyncData.h - type declarations needed for VST to HexStudio host sync
  *
  * Copyright (c) 2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2013 Mike Choi <rdavidian71/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -26,7 +26,7 @@
 #ifndef LMMS_VST_SYNC_DATA_H
 #define LMMS_VST_SYNC_DATA_H
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -59,6 +59,6 @@ struct VstSyncData
 } ;
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_VST_SYNC_DATA_H

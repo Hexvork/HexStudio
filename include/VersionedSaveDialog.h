@@ -5,7 +5,7 @@
  *
  * Copyright (c) 2014 Lukas W <lukaswhl/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 
 class QLineEdit;
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 class LedCheckBox;
@@ -66,6 +66,6 @@ public slots:
 };
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_VERSIONED_SAVE_DIALOG_H

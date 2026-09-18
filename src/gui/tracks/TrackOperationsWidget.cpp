@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -50,7 +50,7 @@
 #include "TrackGrip.h"
 #include "TrackView.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 /*! \brief Create a new trackOperationsWidget
@@ -108,9 +108,9 @@ TrackOperationsWidget::TrackOperationsWidget( TrackView * parent ) :
 
 	layout->addWidget(operationsWidget, 0, Qt::AlignTop | Qt::AlignLeading);
 
-	connect( this, SIGNAL(trackRemovalScheduled(lmms::gui::TrackView*)),
+	connect( this, SIGNAL(trackRemovalScheduled(HexStudio::gui::TrackView*)),
 			m_trackView->trackContainerView(),
-				SLOT(deleteTrackView(lmms::gui::TrackView*)),
+				SLOT(deleteTrackView(HexStudio::gui::TrackView*)),
 							Qt::QueuedConnection );
 
 	connect( m_trackView->getTrack()->getMutedModel(), SIGNAL(dataChanged()),
@@ -368,4 +368,4 @@ void TrackOperationsWidget::recordingOff()
 }
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

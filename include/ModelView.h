@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2007-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,7 +28,7 @@
 #include <QPointer>
 #include "Model.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 class LMMS_EXPORT ModelView
@@ -83,6 +83,6 @@ private:
 
 } ;
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_MODEL_VIEW_H

@@ -4,7 +4,7 @@
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2012-2013 Paul Giblock    <p/at/pgiblock.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -69,6 +69,7 @@
 #include "OutputSettings.h"
 #include "ProjectRenderer.h"
 #include "RenderManager.h"
+#include "RuntimeLog.h"
 #include "Song.h"
 
 #ifdef LMMS_DEBUG_FPE
@@ -112,18 +113,19 @@ extern "C" _CRTIMP errno_t __cdecl freopen_s(FILE** _File,
 	const char *_Filename, const char *_Mode, FILE *_Stream);
 #endif
 
-// For qInstallMessageHandler
-void consoleMessageHandler(QtMsgType type,
+#endif // LMMS_BUILD_WIN32
+
+void runtimeMessageHandler(QtMsgType type,
 	const QMessageLogContext &context, const QString &msg)
 {
-    QByteArray localMsg = msg.toLocal8Bit();
-    fprintf(stderr, "%s\n", localMsg.constData());
+	QByteArray localMsg = msg.toLocal8Bit();
+	fprintf(stderr, "%s\n", localMsg.constData());
+	HexStudio::RuntimeLog::qtMessageHandler(type, context, msg);
 }
-#endif // LMMS_BUILD_WIN32
 
 
 inline void loadTranslation( const QString & tname,
-	const QString & dir = lmms::ConfigManager::inst()->localeDir() )
+	const QString & dir = HexStudio::ConfigManager::inst()->localeDir() )
 {
 	auto t = new QTranslator(QCoreApplication::instance());
 	QString name = tname + ".qm";
@@ -158,7 +160,7 @@ void printHelp()
 {
 	printf( "HexStudio %s\n"
 		"Copyright (c) %s\n\n"
-		"Usage: lmms [global options...] [<action> [action parameters...]]\n\n"
+		"Usage: HexStudio [global options...] [<action> [action parameters...]]\n\n"
 		"Actions:\n"
 		"  <no action> [options...] [<project>]  Start HexStudio in normal GUI mode\n"
 		"  dump <in>                             Dump XML of compressed file <in>\n"
@@ -182,7 +184,7 @@ void printHelp()
 		"          the main window\n"
 		"          geometry is <xsizexysize+xoffset+yoffsety>.\n"
 		"      --import <in> [-e]         Import MIDI or Hydrogen file <in>.\n"
-		"          If -e is specified lmms exits after importing the file.\n"
+		"          If -e is specified HexStudio exits after importing the file.\n"
 		"\nOptions for \"render\" and \"rendertracks\":\n"
 		"  -a, --float                    Use 32bit float bit depth\n"
 		"  -b, --bitrate <bitrate>        Specify output bitrate in KBit/s\n"
@@ -245,7 +247,7 @@ int noInputFileError()
 
 int main( int argc, char * * argv )
 {
-	using namespace lmms;
+	using namespace HexStudio;
 
 	bool coreOnly = false;
 	bool fullscreen = true;
@@ -331,12 +333,10 @@ int main( int argc, char * * argv )
 			freopen_s(&fErr, "CONOUT$", "w", stderr);
 		}
 	}
-	// Make Qt's debug message handlers work
-	qInstallMessageHandler(consoleMessageHandler);
 #endif
 
 #if defined(LMMS_HAVE_SYS_PRCTL_H) && defined(PR_SET_CHILD_SUBREAPER)
-	// Set the "child subreaper" attribute so that plugin child processes remain as lmms'
+	// Set the "child subreaper" attribute so that plugin child processes remain as HexStudio'
 	// children even when some wrapper process exits, as it may happen with wine
 	if (prctl(PR_SET_CHILD_SUBREAPER, 1))
 	{
@@ -365,9 +365,26 @@ int main( int argc, char * * argv )
 	QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
 #endif
 
+#ifdef LMMS_BUILD_WIN32
+	HANDLE guiInstanceMutex = nullptr;
+	if (!coreOnly)
+	{
+		guiInstanceMutex = CreateMutexW(nullptr, TRUE, L"Local\\HexStudio-1.0.0-GuiInstance");
+		if (guiInstanceMutex != nullptr && GetLastError() == ERROR_ALREADY_EXISTS)
+		{
+			CloseHandle(guiInstanceMutex);
+			return EXIT_SUCCESS;
+		}
+	}
+#endif
+
 	QCoreApplication * app = coreOnly ?
 			new QCoreApplication( argc, argv ) :
 					new gui::MainApplication(argc, argv);
+
+	RuntimeLog::init();
+	qInstallMessageHandler(runtimeMessageHandler);
+	RuntimeLog::info(QStringLiteral("APP_OPEN"), coreOnly ? QStringLiteral("Core mode") : QStringLiteral("GUI mode"));
 
 	OutputSettings os(44100, 160, OutputSettings::BitDepth::Depth16Bit, OutputSettings::StereoMode::JointStereo);
 	ProjectRenderer::ExportFileFormat eff = ProjectRenderer::ExportFileFormat::Wave;
@@ -678,7 +695,7 @@ int main( int argc, char * * argv )
 		pos = QLocale::system().name().left( 2 );
 	}
 
-	// load actual translation for LMMS
+	// load actual translation for HexStudio
 	loadTranslation( pos );
 
 	// load translation for Qt-widgets/-dialogs
@@ -713,7 +730,7 @@ int main( int argc, char * * argv )
 		destroyEngine = true;
 
 		printf( "Loading project...\n" );
-		Engine::getSong()->loadProject( fileToLoad );
+		Engine::getSong()->loadProjectOnce( fileToLoad );
 		if( Engine::getSong()->isEmpty() )
 		{
 			printf("The project %s is empty, aborting!\n", fileToLoad.toUtf8().constData() );
@@ -759,7 +776,7 @@ int main( int argc, char * * argv )
 	}
 	else // otherwise, start the GUI
 	{
-		using namespace lmms::gui;
+		using namespace HexStudio::gui;
 
 		new GuiApplication();
 
@@ -852,9 +869,14 @@ int main( int argc, char * * argv )
 		}
 
 		// Handle macOS-style FileOpen QEvents
-		QString queuedFile = static_cast<MainApplication *>( app )->queuedFile();
+		auto mainApplication = static_cast<MainApplication *>( app );
+		QString queuedFile = mainApplication->queuedFile();
 		if ( !queuedFile.isEmpty() ) {
-			fileToLoad = queuedFile;
+			if ( mainApplication->shouldHandleProjectFile( queuedFile ) )
+			{
+				fileToLoad = queuedFile;
+			}
+			mainApplication->clearQueuedFile();
 		}
 
 		if( !fileToLoad.isEmpty() )
@@ -865,7 +887,8 @@ int main( int argc, char * * argv )
 			}
 			else
 			{
-				Engine::getSong()->loadProject( fileToLoad );
+				mainApplication->markProjectFileHandled( fileToLoad );
+				Engine::getSong()->loadProjectOnce( fileToLoad );
 			}
 		}
 		else if( !fileToImport.isEmpty() )
@@ -891,7 +914,7 @@ int main( int argc, char * * argv )
 			if ( recentFile.exists() &&
 				recentFile.suffix().toLower() != "mpt" )
 			{
-				Engine::getSong()->loadProject( f );
+				Engine::getSong()->loadProjectOnce( f );
 			}
 			else
 			{
@@ -905,7 +928,7 @@ int main( int argc, char * * argv )
 
 		// Finally we start the auto save timer and also trigger the
 		// autosave one time as recover.mmp is a signal to possible other
-		// instances of LMMS.
+		// instances of HexStudio.
 		if( autoSaveEnabled )
 		{
 			gui::getGUI()->mainWindow()->autoSaveTimerReset();
@@ -913,12 +936,22 @@ int main( int argc, char * * argv )
 	}
 
 	const int ret = app->exec();
+	RuntimeLog::info(QStringLiteral("APP_CLOSE"), QStringLiteral("Exit code %1").arg(ret));
+	RuntimeLog::shutdown();
 	delete app;
 
 	if( destroyEngine )
 	{
 		Engine::destroy();
 	}
+
+#ifdef LMMS_BUILD_WIN32
+	if (guiInstanceMutex != nullptr)
+	{
+		ReleaseMutex(guiInstanceMutex);
+		CloseHandle(guiInstanceMutex);
+	}
+#endif
 
 	// ProjectRenderer::updateConsoleProgress() doesn't return line after render
 	if( coreOnly )

@@ -13,13 +13,13 @@ BEGIN
     BLOCK "040904E4"
     //language ID = U.S. English, charset = Windows, Multilingual
     BEGIN
-      VALUE "Comments",         "ZynAddSubFX Plugin - ${PROJECT_NAME_UCASE} (${PROJECT_URL})\0"
+      VALUE "Comments",         "ZynAddSubFX Plugin - ${CMAKE_PROJECT_NAME} (${PROJECT_URL})\0"
       VALUE "CompanyName",      "${PROJECT_AUTHOR}\0"
-      VALUE "FileDescription",  "ZynAddSubFX ${PROJECT_NAME_UCASE} Plugin\0"
+      VALUE "FileDescription",  "ZynAddSubFX ${CMAKE_PROJECT_NAME} Plugin\0"
       VALUE "FileVersion",      "2.3.0/@VERSION@\0"
       VALUE "LegalCopyright",   "Copyright (c) Nasca Octavian Paul, Mark McCurry, Harald Hvaal, Tobias Doerffel\0"
       VALUE "OriginalFilename", "RemoteZynAddSubFx.exe\0"
-      VALUE "ProductName",      "ZynAddSubFX/${PROJECT_NAME_UCASE}\0"
+      VALUE "ProductName",      "ZynAddSubFX/${CMAKE_PROJECT_NAME}\0"
       VALUE "ProductVersion",   "2.3.0/@VERSION@\0"
     END
   END

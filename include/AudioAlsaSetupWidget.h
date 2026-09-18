@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2015 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -36,7 +36,7 @@
 
 class QComboBox;
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 class LcdSpinBox;
@@ -62,7 +62,7 @@ private:
 	AudioAlsa::DeviceInfoCollection m_deviceInfos;
 };
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_HAVE_ALSA
 

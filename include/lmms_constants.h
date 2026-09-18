@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2006 Danny McRae <khjklujn/at/users.sourceforge.net>
  * 
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,7 +28,7 @@
 #include "lmmsconfig.h"
 #include "LmmsTypes.h"
 
-namespace lmms
+namespace HexStudio
 {
 // Prefer using `approximatelyEqual()` from lmms_math.h rather than
 // using this directly
@@ -97,6 +97,6 @@ constexpr char LADSPA_PATH_SEPERATOR =
 ':';
 #endif
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_CONSTANTS_H

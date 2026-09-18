@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -43,7 +43,7 @@
 #include "Song.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 /*! \brief Create a new (empty) track object
@@ -667,4 +667,4 @@ void Track::setName(const QString& newName)
 	}
 }
 
-} // namespace lmms
+} // namespace HexStudio

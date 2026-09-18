@@ -1,9 +1,9 @@
 /*
- * MixerView.h - effect-mixer-view for LMMS
+ * MixerView.h - effect-mixer-view for HexStudio
  *
  * Copyright (c) 2008-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -37,12 +37,12 @@ class QHBoxLayout;
 class QStackedLayout;
 class QScrollArea;
 
-namespace lmms
+namespace HexStudio
 {
 	class Mixer;
 }
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 class LMMS_EXPORT MixerView
@@ -129,6 +129,6 @@ private:
 } ;
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_MIXER_VIEW_H

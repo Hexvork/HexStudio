@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2008-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -72,11 +72,11 @@ HANDLE getRemotePluginJob()
 
 #endif // LMMS_BUILD_WIN32
 
-namespace lmms
+namespace HexStudio
 {
 
 // simple helper thread monitoring our RemotePlugin - if process terminates
-// unexpectedly invalidate plugin so LMMS doesn't lock up
+// unexpectedly invalidate plugin so HexStudio doesn't lock up
 ProcessWatcher::ProcessWatcher( RemotePlugin * _p ) :
 	QThread(),
 	m_plugin( _p ),
@@ -582,4 +582,4 @@ bool RemotePlugin::processMessage( const message & _m )
 }
 
 
-} // namespace lmms
+} // namespace HexStudio

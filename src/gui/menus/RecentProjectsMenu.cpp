@@ -10,7 +10,7 @@
 #include "GuiApplication.h"
 #include "MainWindow.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -76,10 +76,10 @@ void RecentProjectsMenu::openProject(QAction * _action )
 	{
 		const QString f = _action->text().replace("&&", "&");
 		mainWindow->setCursor( Qt::WaitCursor );
-		Engine::getSong()->loadProject( f );
+		Engine::getSong()->loadProjectOnce( f );
 		mainWindow->setCursor( Qt::ArrowCursor );
 	}
 }
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

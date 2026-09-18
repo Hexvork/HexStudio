@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2016-2017 Orr Dvori
  * 
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -46,7 +46,7 @@
 
 #include "plugin_export.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -72,7 +72,7 @@ O2 -> trianglew(2t*f)*(0.5+0.5sinew(12*A1*t))+sinew(t*f)*(0.5+0.5sinew(12*A1*t+0
  *
  *	class Xpressive
  *
- *	lmms - plugin
+ *	HexStudio - plugin
  *
  ***********************************************************************/
 #define GRAPH_LENGTH 4096
@@ -892,4 +892,4 @@ PLUGIN_EXPORT Plugin * lmms_plugin_main(Model *m, void *) {
 }
 
 
-} // namespace lmms
+} // namespace HexStudio

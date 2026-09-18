@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2019-2020 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -37,7 +37,7 @@
 #include "SampleFrame.h"
 
 
-namespace lmms::Lv2Ports
+namespace HexStudio::Lv2Ports
 {
 
 
@@ -353,7 +353,7 @@ void AtomSeq::Lv2EvbufDeleter::operator()(LV2_Evbuf *n) { lv2_evbuf_free(n); }
 
 
 
-} // namespace lmms::Lv2Ports
+} // namespace HexStudio::Lv2Ports
 
 #endif // LMMS_HAVE_LV2
 

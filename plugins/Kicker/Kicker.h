@@ -4,7 +4,7 @@
  * Copyright (c) 2006-2008 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2014 grejppi <grejppi/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 #include "TempoSyncKnobModel.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 #define KICKER_PRESET_VERSION 1
@@ -127,6 +127,6 @@ private:
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_KICKER_H

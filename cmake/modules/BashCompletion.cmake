@@ -35,7 +35,7 @@ if(NOT BASHCOMP_PKG_PATH)
 endif()
 
 # Always provide a fallback for non-root INSTALL()
-# * "lmms" subfolder ensures we don't pollute /usr/local/share/ on default "make install"
+# * "HexStudio" subfolder ensures we don't pollute /usr/local/share/ on default "make install"
 set(BASHCOMP_USER_PATH "share/${PROJECT_NAME}/bash-completion/completions")
 
 macro(BASHCOMP_INSTALL SCRIPT_NAME)
@@ -44,7 +44,7 @@ macro(BASHCOMP_INSTALL SCRIPT_NAME)
 		message(STATUS "Bash completion is not supported on this platform.")
 	else()
 	    # Install a copy of bash completion to the default install prefix
-	    # See also: https://github.com/LMMS/lmms/pull/7252/files#r1815749125
+	    # See also: https://github.com/HexStudio/HexStudio/pull/7252/files#r1815749125
 		install(FILES "${SCRIPT_NAME}" DESTINATION "${BASHCOMP_USER_PATH}")
 
 		# Next, blindly attempt a system-wide install, ignoring failure

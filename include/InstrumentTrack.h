@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -40,7 +40,7 @@
 #include "Track.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -244,8 +244,8 @@ public:
 
 signals:
 	void instrumentChanged();
-	void midiNoteOn( const lmms::Note& );
-	void midiNoteOff( const lmms::Note& );
+	void midiNoteOn( const HexStudio::Note& );
+	void midiNoteOff( const HexStudio::Note& );
 	void newNote();
 	void endNote();
 
@@ -324,6 +324,6 @@ private:
 
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_INSTRUMENT_TRACK_H

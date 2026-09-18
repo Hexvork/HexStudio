@@ -4,7 +4,7 @@
  * Copyright (c) 2006-2009 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2023 Lost Robot <r94231/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -44,7 +44,7 @@
 #include <QVBoxLayout>
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 EffectSelectDialog::EffectSelectDialog(QWidget* parent) :
@@ -328,4 +328,4 @@ bool EffectSelectDialog::eventFilter(QObject *obj, QEvent *event)
 	return QDialog::eventFilter(obj, event);
 }
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

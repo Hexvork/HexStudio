@@ -4,7 +4,7 @@
  * Copyright (c) 2005-2008 Danny McRae <khjklujn/at/yahoo.com>
  * Copyright (c) 2009 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -30,7 +30,7 @@
 
 class QAction;
 
-namespace lmms
+namespace HexStudio
 {
 
 namespace gui
@@ -86,7 +86,7 @@ public:
 	MeterModel const & getCustomMeterModel() const { return m_custom; }
 
 signals:
-	void syncModeChanged( lmms::TempoSyncKnobModel::SyncMode _new_mode );
+	void syncModeChanged( HexStudio::TempoSyncKnobModel::SyncMode _new_mode );
 	void scaleChanged( float _new_scale );
 
 
@@ -100,7 +100,7 @@ public slots:
 
 
 protected slots:
-	void calculateTempoSyncTime( lmms::bpm_t _bpm );
+	void calculateTempoSyncTime( HexStudio::bpm_t _bpm );
 	void updateCustom();
 
 
@@ -116,6 +116,6 @@ private:
 
 } ;
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_TEMPO_SYNC_KNOB_MODEL_H

@@ -4,7 +4,7 @@
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2025 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -33,7 +33,7 @@
 #include "AudioBuffer.h"
 #include "PlayHandle.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 class EffectChain;
@@ -109,6 +109,6 @@ private:
 	friend class AudioEngineWorkerThread;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_AUDIO_BUS_HANDLE_H

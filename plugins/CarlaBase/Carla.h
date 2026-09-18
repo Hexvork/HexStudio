@@ -1,9 +1,9 @@
 /*
- * carla.h - Carla for LMMS
+ * carla.h - Carla for HexStudio
  *
  * Copyright (C) 2014-2018 Filipe Coelho <falktx@falktx.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -53,7 +53,7 @@
     const NativePluginDescriptor* carla_get_native_rack_plugin();
 #endif
 
-// lmms/include/
+// HexStudio/include/
 #include "AutomatableModel.h"
 #include "Instrument.h"
 #include "InstrumentView.h"
@@ -69,7 +69,7 @@ class QStringListModel;  // IWYU pragma: keep
 class QScrollArea;
 
 
-namespace lmms
+namespace HexStudio
 {
 
 namespace gui
@@ -191,7 +191,7 @@ public:
     void handleUiClosed();
     intptr_t handleDispatcher(const NativeHostDispatcherOpcode opcode, const int32_t index, const intptr_t value, void* const ptr, const float opt);
 
-    // LMMS functions
+    // HexStudio functions
     QString nodeName() const override;
     void saveSettings(QDomDocument& doc, QDomElement& parent) override;
     void loadSettings(const QDomElement& elem) override;
@@ -381,6 +381,6 @@ private:
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif

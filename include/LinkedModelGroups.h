@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2019-2019 Johannes Lorenz <j.git$$$lorenz-ho.me, $$$=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 class QDomDocument;
 class QDomElement;
 
-namespace lmms
+namespace HexStudio
 {
 
 /**
@@ -111,8 +111,8 @@ signals:
 	// (who would know if the client is Qt, i.e. it may not have slots at all)
 	// In this case you'd e.g. send the UI something like
 	// "/added <model meta info>"
-	void modelAdded(lmms::AutomatableModel* added);
-	void modelRemoved(lmms::AutomatableModel* removed);
+	void modelAdded(HexStudio::AutomatableModel* added);
+	void modelRemoved(HexStudio::AutomatableModel* removed);
 
 public:
 	AutomatableModel* getModel(const std::string& s)
@@ -176,6 +176,6 @@ public:
 };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_LINKED_MODEL_GROUPS_H

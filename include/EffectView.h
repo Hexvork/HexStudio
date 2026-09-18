@@ -4,7 +4,7 @@
  * Copyright (c) 2006-2007 Danny McRae <khjklujn/at/users.sourceforge.net>
  * Copyright (c) 2007-2010 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -36,7 +36,7 @@ class QLabel;
 class QPushButton;
 class QMdiSubWindow;
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 class EffectControlDialog;
@@ -87,6 +87,8 @@ protected:
 
 
 private:
+	bool ensureControlWindow();
+
 	QPixmap m_bg;
 	LedCheckBox * m_bypass;
 	Knob * m_wetDry;
@@ -100,6 +102,6 @@ private:
 } ;
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_EFFECT_VIEW_H

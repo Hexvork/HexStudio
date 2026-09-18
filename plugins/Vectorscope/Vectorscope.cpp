@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2019 Martin Pavelek <he29/dot/HS/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -27,7 +27,7 @@
 #include "embed.h"
 #include "plugin_export.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -40,7 +40,7 @@ extern "C" {
 		"Martin Pavelek <he29/dot/HS/at/gmail/dot/com>",
 		0x0100,
 		Plugin::Type::Effect,
-		new PixmapLoader("lmms-plugin-logo"),
+		new PixmapLoader("HexStudio-plugin-logo"),
 		nullptr,
 		nullptr,
 	};
@@ -50,7 +50,7 @@ extern "C" {
 Vectorscope::Vectorscope(Model *parent, const Plugin::Descriptor::SubPluginFeatures::Key *key) :
 	Effect(&vectorscope_plugin_descriptor, parent, key),
 	m_controls(this),
-	// Buffer is sized to cover 4* the current maximum LMMS audio buffer size,
+	// Buffer is sized to cover 4* the current maximum HexStudio audio buffer size,
 	// so that it has some reserve space in case GUI thresd is busy.
 	m_inputBuffer(4 * m_maxBufferSize)
 {
@@ -81,4 +81,4 @@ extern "C" {
 }
 
 
-} // namespace lmms
+} // namespace HexStudio

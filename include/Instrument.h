@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -37,7 +37,7 @@
 #include <cmath>
 
 
-namespace lmms
+namespace HexStudio
 {
 
 // forward-declarations
@@ -59,7 +59,7 @@ public:
 		IsNotBendable = 0x04,		/*! Instrument can't react to pitch bend changes */
 	};
 
-	using Flags = lmms::Flags<Flag>;
+	using Flags = HexStudio::Flags<Flag>;
 
 	Instrument(InstrumentTrack * _instrument_track,
 			const Descriptor * _descriptor,
@@ -180,6 +180,6 @@ private:
 LMMS_DECLARE_OPERATORS_FOR_FLAGS(Instrument::Flag)
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_INSTRUMENT_H

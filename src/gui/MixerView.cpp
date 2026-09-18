@@ -1,9 +1,9 @@
 /*
- * MixerView.cpp - effect-mixer-view for LMMS
+ * MixerView.cpp - effect-mixer-view for HexStudio
  *
  * Copyright (c) 2008-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -51,7 +51,7 @@
 #include "TrackContainer.h" // For TrackContainer::TrackList typedef
 #include "embed.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -61,6 +61,7 @@ MixerView::MixerView(Mixer* mixer) :
 	SerializingObjectHook(),
 	m_mixer(mixer)
 {
+	setObjectName("mixerView");
 	mixer->setHook(this);
 
 	//QPalette pal = palette();
@@ -76,21 +77,24 @@ MixerView::MixerView(Mixer* mixer) :
 	auto ml = new QHBoxLayout{this};
 
 	// Set margins
-	ml->setContentsMargins(0, 4, 0, 0);
+	ml->setContentsMargins(8, 8, 8, 8);
+	ml->setSpacing(8);
 
 	// Channel area
 	m_channelAreaWidget = new QWidget;
+	m_channelAreaWidget->setObjectName("mixerChannelAreaContents");
 	chLayout = new QHBoxLayout(m_channelAreaWidget);
 	chLayout->setSizeConstraint(QLayout::SetMinimumSize);
-	chLayout->setSpacing(0);
-	chLayout->setContentsMargins(0, 0, 0, 0);
+	chLayout->setSpacing(4);
+	chLayout->setContentsMargins(4, 4, 4, 4);
 	chLayout->setAlignment(Qt::AlignLeft);
 	m_channelAreaWidget->setLayout(chLayout);
 
 	// create rack layout before creating the first channel
 	m_racksWidget = new QWidget;
+	m_racksWidget->setObjectName("mixerRackPanel");
 	m_racksLayout = new QStackedLayout(m_racksWidget);
-	m_racksLayout->setContentsMargins(0, 0, 0, 0);
+	m_racksLayout->setContentsMargins(4, 4, 4, 4);
 	m_racksWidget->setLayout(m_racksLayout);
 
 	// add master channel
@@ -129,6 +133,7 @@ MixerView::MixerView(Mixer* mixer) :
 			MixerView* m_mv;
 	};
 	channelArea = new ChannelArea(this, this);
+	channelArea->setObjectName("mixerChannelScrollArea");
 	channelArea->setWidget(m_channelAreaWidget);
 	channelArea->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 	channelArea->setFrameStyle(QFrame::NoFrame);
@@ -164,11 +169,13 @@ MixerView::MixerView(Mixer* mixer) :
 
 	layout()->setSizeConstraint(QLayout::SetMinimumSize);
 
-	// add ourself to workspace
-	mainWindow->addWindowedWidget(this);
-
-	parentWidget()->setAttribute(Qt::WA_DeleteOnClose, false);
-	parentWidget()->move(5, 310);
+	setWindowFlags(Qt::Window
+		| Qt::WindowCloseButtonHint
+		| Qt::WindowMinimizeButtonHint
+		| Qt::WindowMaximizeButtonHint);
+	setAttribute(Qt::WA_DeleteOnClose, false);
+	move(5, 310);
+	hide();
 
 	// we want to receive dataChanged-signals in order to update
 	setModel(mixer);
@@ -589,4 +596,4 @@ void MixerView::updateFaders()
 }
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

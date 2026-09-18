@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2023 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -33,7 +33,7 @@ class MathTest : public QObject
 private slots:
 	void NumDigitsTest()
 	{
-		using namespace lmms;
+		using namespace HexStudio;
 		QCOMPARE(numDigitsAsInt(1.f), 1);
 		QCOMPARE(numDigitsAsInt(9.9f), 2);
 		QCOMPARE(numDigitsAsInt(10.f), 2);

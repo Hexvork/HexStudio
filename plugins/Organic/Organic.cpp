@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2006-2008 Andreas Brandmaier <andy/at/brandmaier/dot/de>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -37,7 +37,7 @@
 #include "embed.h"
 #include "plugin_export.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -66,7 +66,7 @@ float * OrganicInstrument::s_harmonics = nullptr;
 *
 *	class OrganicInstrument
 *
-*	lmms - plugin
+*	HexStudio - plugin
 *
 ***********************************************************************/
 
@@ -613,4 +613,4 @@ PLUGIN_EXPORT Plugin * lmms_plugin_main( Model *m, void * )
  */
 
 
-} // namespace lmms
+} // namespace HexStudio

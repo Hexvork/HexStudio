@@ -1,10 +1,10 @@
 /*
- * RingBuffer.h - an effective and flexible implementation of a ringbuffer for LMMS
+ * RingBuffer.h - an effective and flexible implementation of a ringbuffer for HexStudio
  *
  * Copyright (c) 2014 Vesa Kivimäki
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,12 +32,12 @@
 #include "lmms_export.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 class SampleFrame;
 
-/** \brief A basic LMMS ring buffer for single-thread use. For thread and realtime safe alternative see LocklessRingBuffer.
+/** \brief A basic HexStudio ring buffer for single-thread use. For thread and realtime safe alternative see LocklessRingBuffer.
 */
 class LMMS_EXPORT RingBuffer : public QObject
 {
@@ -222,6 +222,6 @@ private:
 };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_RING_BUFFER_H

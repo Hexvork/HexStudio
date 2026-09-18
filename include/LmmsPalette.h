@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2007-2014 Vesa Kivimäki <contact/dot/diizy/at/nbl/dot/fi>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -29,7 +29,7 @@
 #include <QWidget>
 #include "lmms_export.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -85,6 +85,6 @@ private:
 };
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_LMMS_PALETTE_H

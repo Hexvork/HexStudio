@@ -12,3 +12,9 @@
 Brewfile.lock.json
 /.cache/
 compile_commands.json
+
+/.workbuddy/
+
+/.agents/
+
+/_CPack_Packages/

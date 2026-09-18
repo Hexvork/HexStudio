@@ -4,7 +4,7 @@
  * Copyright (c) 2006-2009 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2023 Lost Robot <r94231/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -37,7 +37,7 @@ class QScrollArea;
 class QTableView;
 class QLineEdit;
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 class DualColumnFilterProxyModel : public QSortFilterProxyModel
@@ -105,6 +105,6 @@ private:
 	QLineEdit* m_filterEdit;
 };
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif

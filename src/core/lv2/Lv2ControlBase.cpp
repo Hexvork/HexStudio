@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2018-2023 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -36,7 +36,7 @@
 #include "Lv2Proc.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -74,7 +74,7 @@ Lv2ControlBase::~Lv2ControlBase() = default;
 
 void Lv2ControlBase::init(Model* meAsModel)
 {
-	int channelsLeft = DEFAULT_CHANNELS; // LMMS plugins are stereo
+	int channelsLeft = DEFAULT_CHANNELS; // HexStudio plugins are stereo
 	while (channelsLeft > 0)
 	{
 		std::unique_ptr<Lv2Proc> newOne = std::make_unique<Lv2Proc>(m_plugin, meAsModel);
@@ -221,7 +221,7 @@ void Lv2ControlBase::handleMidiInputEvent(const MidiEvent &event,
 }
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 
 #endif // LMMS_HAVE_LV2

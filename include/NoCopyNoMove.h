@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2023-2023 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -25,7 +25,7 @@
 #ifndef LMMS_NOCOPYNOMOVE_H
 #define LMMS_NOCOPYNOMOVE_H
 
-namespace lmms
+namespace HexStudio
 {
 
 /**
@@ -41,7 +41,7 @@ protected:
 	NoCopyNoMove& operator=(NoCopyNoMove&& other) = delete;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_NOCOPYNOMOVE_H
 

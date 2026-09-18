@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2008 Paul Giblock <drfaygo/at/gmail/dot/com>
  * 
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -27,7 +27,7 @@
 #include "StereoMatrixControls.h"
 #include "StereoMatrix.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -85,4 +85,4 @@ void StereoMatrixControls::saveSettings( QDomDocument & _doc,
 }
 
 
-} // namespace lmms
+} // namespace HexStudio

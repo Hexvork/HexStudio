@@ -5,7 +5,7 @@
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2008 Andrew Kelley <superjoe30/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -74,7 +74,7 @@
 #include "FileDialog.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -293,16 +293,16 @@ PianoRoll::PianoRoll() :
 	connect(Engine::getSong(), &Song::playbackStateChanged, m_positionLine, qOverload<>(&QWidget::update));
 
 	//update timeline when in step-recording mode
-	connect( &m_stepRecorderWidget, SIGNAL( positionChanged( const lmms::TimePos& ) ),
-			this, SLOT( updatePositionStepRecording( const lmms::TimePos& ) ) );
+	connect( &m_stepRecorderWidget, SIGNAL( positionChanged( const HexStudio::TimePos& ) ),
+			this, SLOT( updatePositionStepRecording( const HexStudio::TimePos& ) ) );
 
 	// update timeline when in record-accompany mode
 	connect(&Engine::getSong()->getTimeline(Song::PlayMode::Song), &Timeline::positionChanged, this, &PianoRoll::updatePositionAccompany);
 	// TODO
 /*	connect( engine::getSong()->getPlayPos( Song::PlayMode::Pattern ).m_timeLine,
-				SIGNAL( positionChanged( const lmms::TimePos& ) ),
+				SIGNAL( positionChanged( const HexStudio::TimePos& ) ),
 			this,
-			SLOT( updatePositionAccompany( const lmms::TimePos& ) ) );*/
+			SLOT( updatePositionAccompany( const HexStudio::TimePos& ) ) );*/
 
 	removeSelection();
 
@@ -909,10 +909,10 @@ void PianoRoll::setCurrentMidiClip( MidiClip* newMidiClip )
 	resizeEvent( nullptr );
 
 	// make sure to always get informed about the MIDI clip being destroyed
-	connect( m_midiClip, SIGNAL(destroyedMidiClip(lmms::MidiClip*)), this, SLOT(hideMidiClip(lmms::MidiClip*)));
+	connect( m_midiClip, SIGNAL(destroyedMidiClip(HexStudio::MidiClip*)), this, SLOT(hideMidiClip(HexStudio::MidiClip*)));
 
-	connect( m_midiClip->instrumentTrack(), SIGNAL( midiNoteOn( const lmms::Note& ) ), this, SLOT( startRecordNote( const lmms::Note& ) ) );
-	connect( m_midiClip->instrumentTrack(), SIGNAL( midiNoteOff( const lmms::Note& ) ), this, SLOT( finishRecordNote( const lmms::Note& ) ) );
+	connect( m_midiClip->instrumentTrack(), SIGNAL( midiNoteOn( const HexStudio::Note& ) ), this, SLOT( startRecordNote( const HexStudio::Note& ) ) );
+	connect( m_midiClip->instrumentTrack(), SIGNAL( midiNoteOff( const HexStudio::Note& ) ), this, SLOT( finishRecordNote( const HexStudio::Note& ) ) );
 	connect( m_midiClip, SIGNAL(dataChanged()), this, SLOT(update()));
 	connect( m_midiClip->instrumentTrack()->pianoModel(), SIGNAL(dataChanged()), this, SLOT(update()));
 
@@ -2534,7 +2534,7 @@ void PianoRoll::mouseMoveEvent( QMouseEvent * me )
 	{
 		// TODO convert this into a proper separate action so that it doesn't require
 		// cursor to be within the bounds *while* dragging.
-		// See: https://github.com/LMMS/lmms/pull/8389#issuecomment-4486111452
+		// See: https://github.com/HexStudio/HexStudio/pull/8389#issuecomment-4486111452
 		bool edit_note = (pos.y() > noteEditTop())
 			&& m_action != Action::SelectNotes;
 
@@ -5890,4 +5890,4 @@ void PianoRollWindow::updateStepRecordingIcon()
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio

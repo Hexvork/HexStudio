@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -38,7 +38,7 @@
 #include "ProjectVersion.h"
 #include "lmmsversion.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -87,7 +87,7 @@ ConfigManager::ConfigManager() :
 #ifdef LMMS_BUILD_WIN32
 	QDir::addSearchPath("data", qApp->applicationDirPath() + "/data/");
 #else
-	QDir::addSearchPath("data", qApp->applicationDirPath().section('/', 0, -2) + "/share/lmms/");
+	QDir::addSearchPath("data", qApp->applicationDirPath().section('/', 0, -2) + "/share/HexStudio/");
 #endif
 
 }
@@ -430,14 +430,14 @@ void ConfigManager::loadConfigFile(const QString & configFile)
 	{
 		QString errorString;
 		int errorLine, errorCol;
-		if (lmms::setContent(dom_tree, &cfg_file, false, &errorString, &errorLine, &errorCol))
+		if (HexStudio::setContent(dom_tree, &cfg_file, false, &errorString, &errorLine, &errorCol))
 		{
 			// get the head information from the DOM
 			QDomElement root = dom_tree.documentElement();
 
 			QDomNode node = root.firstChild();
 
-			// Cache LMMS version
+			// Cache HexStudio version
 			if (!root.attribute("version").isNull()) {
 				m_version = root.attribute("version");
 			}
@@ -631,9 +631,9 @@ void ConfigManager::saveConfigFile()
 #endif
 	setValue("paths", "backgroundtheme", m_backgroundPicFile);
 
-	QDomDocument doc("lmms-config-file");
+	QDomDocument doc("HexStudio-config-file");
 
-	QDomElement lmms_config = doc.createElement("lmms");
+	QDomElement lmms_config = doc.createElement("HexStudio");
 	lmms_config.setAttribute("version", m_version);
 	lmms_config.setAttribute("configversion", m_configVersion);
 	doc.appendChild(lmms_config);
@@ -701,22 +701,22 @@ void ConfigManager::saveConfigFile()
 void ConfigManager::initPortableWorkingDir()
 {
 	QString applicationPath = qApp->applicationDirPath();
-	m_workingDir = applicationPath + "/lmms-workspace/";
+	m_workingDir = applicationPath + "/HexStudio-workspace/";
 	m_lmmsRcFile = applicationPath + "/.lmmsrc.xml";
 }
 
 void ConfigManager::initInstalledWorkingDir()
 {
-	m_workingDir = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + "/lmms/";
+	m_workingDir = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + "/HexStudio/";
 	m_lmmsRcFile = QDir::home().absolutePath() +"/.lmmsrc.xml";
 	// Detect < 1.2.0 working directory as a courtesy
-	if ( QFileInfo( QDir::home().absolutePath() + "/lmms/projects/" ).exists() )
-		m_workingDir = QDir::home().absolutePath() + "/lmms/";
+	if ( QFileInfo( QDir::home().absolutePath() + "/HexStudio/projects/" ).exists() )
+		m_workingDir = QDir::home().absolutePath() + "/HexStudio/";
 }
 
 void ConfigManager::initDevelopmentWorkingDir()
 {
-	// If we're in development (lmms is not installed) let's get the source and
+	// If we're in development (HexStudio is not installed) let's get the source and
 	// binary directories by reading the CMake Cache
 	QDir appPath = qApp->applicationDirPath();
 	// If in tests, get parent directory
@@ -755,7 +755,7 @@ void ConfigManager::initDevelopmentWorkingDir()
 	}
 }
 
-// If configversion is not present, we will convert the LMMS version to the appropriate
+// If configversion is not present, we will convert the HexStudio version to the appropriate
 // configuration file version for backwards compatibility.
 unsigned int ConfigManager::legacyConfigVersion()
 {
@@ -778,4 +778,4 @@ unsigned int ConfigManager::legacyConfigVersion()
 }
 
 
-} // namespace lmms
+} // namespace HexStudio

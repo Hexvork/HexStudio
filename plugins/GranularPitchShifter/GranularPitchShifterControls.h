@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2024 Lost Robot <r94231/at/gmail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -29,7 +29,7 @@
 #include "EffectControls.h"
 #include "GranularPitchShifterControlDialog.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 class GranularPitchShifterEffect;
@@ -78,6 +78,6 @@ private:
 	friend class GranularPitchShifterEffect;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_GRANULAR_PITCH_SHIFTER_CONTROL_DIALOG_H

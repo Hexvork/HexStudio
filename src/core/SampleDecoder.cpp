@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2023 saker <sakertooth@gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -38,7 +38,7 @@
 #include "Engine.h"
 #include "LmmsTypes.h"
 
-namespace lmms {
+namespace HexStudio {
 
 namespace {
 
@@ -232,4 +232,4 @@ auto SampleDecoder::decode(const QString& audioFile) -> std::optional<Result>
 	return result;
 }
 
-} // namespace lmms
+} // namespace HexStudio

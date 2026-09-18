@@ -1,11 +1,11 @@
 /*
- * Sfxr.h - declaration of classes of the LMMS sfxr plugin
+ * Sfxr.h - declaration of classes of the HexStudio sfxr plugin
  * Originally written by Tomas Pettersson. For the original license,
  * please read readme.txt in this directory
  *
  * Copyright (c) 2014 Wong Cho Ching
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -34,7 +34,7 @@
 #include "Instrument.h"
 #include "InstrumentView.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -313,6 +313,6 @@ private:
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif

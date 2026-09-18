@@ -4,7 +4,7 @@
  * Copyright (c) 2014 David French <dave/dot/french3/at/googlemail/dot/com>
 * Copyright (c) 2015 Steffen Baranowsky <BaraMGB/at/freenet/dot/de>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -30,7 +30,7 @@
 #include <QWidget>
 
 
-namespace lmms
+namespace HexStudio
 {
 
 class BoolModel;
@@ -105,6 +105,6 @@ private slots:
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // EQPARAMETERWIDGET_H

@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2008-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -43,7 +43,7 @@
 #include "SharedMemory.h"
 #include "VstSyncData.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 class SampleFrame;
@@ -275,7 +275,7 @@ bool RemotePluginClient::processMessage( const message & _m )
 			break;
 
 		case IdBufferSizeInformation:
-			// Should LMMS gain the ability to change buffer size
+			// Should HexStudio gain the ability to change buffer size
 			// without a restart, it must wait for this message to
 			// complete processing or else risk VST crashes
 			m_bufferSize = _m.getInt();
@@ -357,6 +357,6 @@ void RemotePluginClient::doProcessing()
 }
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_REMOTE_PLUGIN_CLIENT_H

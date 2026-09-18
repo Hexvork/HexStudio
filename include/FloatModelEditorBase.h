@@ -5,7 +5,7 @@
  * Copyright (c) 2023 Michael Gregorius
  * Copyright (c) 2026 Dalton Messmer <messmer.dalton/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -33,7 +33,7 @@
 
 #include "AutomatableModelView.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 class SimpleTextFloat;
@@ -227,6 +227,6 @@ private:
 	static SimpleTextFloat* s_textFloat;
 };
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_FLOAT_MODEL_EDITOR_BASE_H

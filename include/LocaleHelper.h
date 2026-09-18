@@ -6,7 +6,7 @@
  * Copyright (c) 2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2018 Hyunjin Song <tteu.ingog/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -25,7 +25,7 @@
  *
  */
 
-// NOTE: The LMMS/zynaddsubfx repo contains a copy of this header.
+// NOTE: The HexStudio/zynaddsubfx repo contains a copy of this header.
 //       If you modify this file, consider modifying it there as well.
 
 #ifndef LMMS_LOCALEHELPER_H
@@ -36,7 +36,7 @@
 #include <limits>
 #include <cmath>
 
-namespace lmms::LocaleHelper
+namespace HexStudio::LocaleHelper
 {
 
 inline double toDouble(const QString& str, bool* ok = nullptr)
@@ -67,6 +67,6 @@ inline float toFloat(const QString& str, bool* ok = nullptr)
 }
 
 
-} // namespace lmms::LocaleHelper
+} // namespace HexStudio::LocaleHelper
 
 #endif // LMMS_LOCALEHELPER_H

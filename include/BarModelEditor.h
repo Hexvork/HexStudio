@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2023-now Michael Gregorius
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -30,7 +30,7 @@
 #include "FloatModelEditorBase.h"
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 class LMMS_EXPORT BarModelEditor : public FloatModelEditorBase
@@ -71,6 +71,6 @@ private:
 	QColor m_textColor;
 };
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
 
 #endif // LMMS_GUI_BAR_MODEL_EDITOR_H

@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2018      Dave French	<dave/dot/french3/at/googlemail/dot/com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -30,7 +30,7 @@
 
 #include "LmmsTypes.h"
 
-namespace lmms::OscillatorConstants
+namespace HexStudio::OscillatorConstants
 {
 
 	// Limit wavetables to the audible audio spectrum
@@ -53,6 +53,6 @@ namespace lmms::OscillatorConstants
 	using wavetable_t = std::array<sample_t, WAVETABLE_LENGTH>;
 	using waveform_t = std::array<wavetable_t, WAVE_TABLES_PER_WAVEFORM_COUNT>;
 
-} // namespace lmms::OscillatorConstants
+} // namespace HexStudio::OscillatorConstants
 
 #endif // LMMS_OSCILLATORCONSTANTS_H

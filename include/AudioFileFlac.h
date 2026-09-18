@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2017 to present Levin Oehlmann <irrenhaus3/at/gmail[dot]com> et al.
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -30,7 +30,7 @@
 #include "AudioFileDevice.h"
 #include <sndfile.h>
 
-namespace lmms
+namespace HexStudio
 {
 
 class AudioFileFlac : public AudioFileDevice
@@ -73,6 +73,6 @@ private:
 };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_AUDIO_FILE_FLAC_H

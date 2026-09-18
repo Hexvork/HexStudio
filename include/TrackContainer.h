@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2004-2009 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -31,7 +31,7 @@
 #include "Track.h"
 #include "JournallingObject.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 class AutomationClip;
@@ -99,7 +99,7 @@ public:
 	virtual AutomatedValueMap automatedValuesAt(TimePos time, int clipNum = -1) const;
 
 signals:
-	void trackAdded( lmms::Track * _track );
+	void trackAdded( HexStudio::Track * _track );
 	void trackRemoved();
 	void trackMoved();
 
@@ -119,6 +119,6 @@ private:
 
 } ;
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_TRACK_CONTAINER_H

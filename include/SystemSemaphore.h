@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2024 Dominic Clark
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -27,7 +27,7 @@
 #include <memory>
 #include <string>
 
-namespace lmms {
+namespace HexStudio {
 
 namespace detail {
 
@@ -56,6 +56,6 @@ private:
 	std::unique_ptr<detail::SystemSemaphoreImpl> m_impl;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_SYSTEM_SEMAPHORE_H

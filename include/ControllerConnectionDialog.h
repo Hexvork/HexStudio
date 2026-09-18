@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2008  Paul Giblock <drfaygo/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -38,7 +38,7 @@ class QLineEdit;
 class QListView;
 class QScrollArea;
 
-namespace lmms
+namespace HexStudio
 {
 
 class AutoDetectMidiController;
@@ -108,6 +108,6 @@ private:
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_GUI_CONTROLLER_CONNECTION_DIALOG_H

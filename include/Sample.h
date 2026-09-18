@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2025 saker <sakertooth@gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -32,7 +32,7 @@
 #include "SampleBuffer.h"
 #include "lmms_export.h"
 
-namespace lmms {
+namespace HexStudio {
 class LMMS_EXPORT Sample
 {
 public:
@@ -117,5 +117,5 @@ private:
 	std::atomic<float> m_frequency = DefaultBaseFreq;
 	std::atomic<bool> m_reversed = false;
 };
-} // namespace lmms
+} // namespace HexStudio
 #endif

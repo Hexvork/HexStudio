@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2020 Ian Caio <iancaio_dev/at/hotmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -26,7 +26,7 @@
 #ifndef LMMS_AUTOMATION_NODE_H
 #define LMMS_AUTOMATION_NODE_H
 
-namespace lmms
+namespace HexStudio
 {
 
 class AutomationClip;
@@ -175,6 +175,6 @@ private:
 	bool m_lockedTangents;
 };
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_AUTOMATION_NODE_H

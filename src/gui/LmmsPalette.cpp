@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2007-2014 Vesa Kivimäki <contact/dot/diizy/at/nbl/dot/fi>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,7 +28,7 @@
 #include "LmmsPalette.h"
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 LmmsPalette::LmmsPalette( QWidget * parent, QStyle * stylearg ) : 
@@ -89,4 +89,4 @@ QPalette LmmsPalette::palette() const
 }
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

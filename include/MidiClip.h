@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -30,7 +30,7 @@
 #include "Note.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -161,10 +161,10 @@ private:
 
 
 signals:
-	void destroyedMidiClip( lmms::MidiClip* );
+	void destroyedMidiClip( HexStudio::MidiClip* );
 } ;
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_MIDI_CLIP_H

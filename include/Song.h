@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,6 +28,7 @@
 #include <array>
 #include <memory>
 
+#include <QElapsedTimer>
 #include <QString>
 #include <QHash>  // IWYU pragma: keep
 
@@ -40,7 +41,7 @@
 #include "TrackContainer.h"
 #include "VstSyncController.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 class AutomationTrack;
@@ -248,6 +249,7 @@ public:
 	void createNewProject();
 	void createNewProjectFromTemplate( const QString & templ );
 	void loadProject( const QString & filename );
+	void loadProjectOnce( const QString & filename );
 	bool guiSaveProject();
 	bool guiSaveProjectAs(const QString & filename);
 	bool saveProjectFile(const QString & filename, bool withResources = false);
@@ -331,7 +333,7 @@ public slots:
 	void record();
 	void playAndRecord();
 	void playPattern();
-	void playMidiClip( const lmms::MidiClip * midiClipToPlay, bool loop = true );
+	void playMidiClip( const HexStudio::MidiClip * midiClipToPlay, bool loop = true );
 	void togglePause();
 	void stop();
 
@@ -429,6 +431,8 @@ private:
 	bool m_savingProject;
 	bool m_loadingProject;
 	bool m_isCancelled;
+	QString m_lastRequestedProjectFile;
+	QElapsedTimer m_lastProjectLoadRequest;
 
 	SaveOptions m_saveOptions;
 
@@ -468,10 +472,10 @@ signals:
 	void playbackStateChanged();
 	void playbackPositionJumped();
 	void lengthChanged( int bars );
-	void tempoChanged( lmms::bpm_t newBPM );
+	void tempoChanged( HexStudio::bpm_t newBPM );
 	void timeSignatureChanged( int oldTicksPerBar, int ticksPerBar );
-	void controllerAdded( lmms::Controller * );
-	void controllerRemoved( lmms::Controller * );
+	void controllerAdded( HexStudio::Controller * );
+	void controllerRemoved( HexStudio::Controller * );
 	void stopped();
 	void modified();
 	void projectFileNameChanged();
@@ -480,6 +484,6 @@ signals:
 } ;
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_SONG_H

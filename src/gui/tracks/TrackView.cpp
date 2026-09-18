@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -46,7 +46,7 @@
 #include "ClipView.h"
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 /*! \brief Create a new track View.
@@ -91,8 +91,8 @@ TrackView::TrackView( Track * track, TrackContainerView * tcv ) :
 
 	connect( m_track, SIGNAL(destroyedTrack()), this, SLOT(close()));
 	connect( m_track,
-		SIGNAL(clipAdded(lmms::Clip*)),
-			this, SLOT(createClipView(lmms::Clip*)),
+		SIGNAL(clipAdded(HexStudio::Clip*)),
+			this, SLOT(createClipView(HexStudio::Clip*)),
 			Qt::QueuedConnection );
 
 	connect( &m_track->m_mutedModel, SIGNAL(dataChanged()),
@@ -470,4 +470,4 @@ void TrackView::resizeToHeight(int h)
 }
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

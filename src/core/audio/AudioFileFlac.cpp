@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2017 to present Levin Oehlmann <irrenhaus3/at/gmail[dot]com> et al.
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -29,7 +29,7 @@
 #include "endian_handling.h"
 #include "AudioEngine.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 AudioFileFlac::AudioFileFlac(OutputSettings const& outputSettings, ch_cnt_t const channels, bool& successful, QString const& file, AudioEngine* audioEngine):
@@ -126,4 +126,4 @@ void AudioFileFlac::finishEncoding()
 	}
 }
 
-} // namespace lmms
+} // namespace HexStudio

@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2024 saker
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -36,7 +36,7 @@
 #include <mutex>
 #include <thread>
 
-namespace lmms {
+namespace HexStudio {
 //! A thread pool that can be used for asynchronous processing.
 class ThreadPool
 {
@@ -88,6 +88,6 @@ private:
 	std::mutex m_runMutex;
 	inline static size_t s_numWorkers = std::thread::hardware_concurrency();
 };
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_THREAD_POOL_H

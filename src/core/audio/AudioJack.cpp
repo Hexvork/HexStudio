@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -42,7 +42,7 @@
 
 #include <cstdio>
 
-namespace lmms {
+namespace HexStudio {
 namespace {
 
 const auto audioJackClass = QString{"audiojack"};
@@ -171,7 +171,7 @@ AudioJack* AudioJack::addMidiClient(MidiJack* midiClient)
 bool AudioJack::initJackClient()
 {
 	QString clientName = ConfigManager::inst()->value(audioJackClass, clientNameKey);
-	if (clientName.isEmpty()) { clientName = "lmms"; }
+	if (clientName.isEmpty()) { clientName = "HexStudio"; }
 
 	// Will attempt to start the JACK server
 	jack_status_t status;
@@ -293,7 +293,7 @@ void AudioJack::startProcessingImpl()
 
 	m_active = true;
 
-	// try to sync JACK's and LMMS's buffer-size
+	// try to sync JACK's and HexStudio's buffer-size
 	//	jack_set_buffer_size( m_client, audioEngine()->framesPerPeriod() );
 
 	const auto cm = ConfigManager::inst();
@@ -457,7 +457,7 @@ void AudioJack::shutdownCallback(void* udata)
 AudioJack::setupWidget::setupWidget(QWidget* parent)
 	: AudioDeviceSetupWidget(AudioJack::name(), parent)
 {
-	// TODO: Once backend can be changed without restarting LMMS, add a button to start/stop
+	// TODO: Once backend can be changed without restarting HexStudio, add a button to start/stop
 	//       the JACK server and an indicator for the JACK server status.
 
 	jack_status_t status;
@@ -474,7 +474,7 @@ AudioJack::setupWidget::setupWidget(QWidget* parent)
 
 	const auto cm = ConfigManager::inst();
 	QString cn = cm->value(audioJackClass, clientNameKey);
-	if (cn.isEmpty()) { cn = "lmms"; }
+	if (cn.isEmpty()) { cn = "HexStudio"; }
 	m_clientName = new QLineEdit(cn, this);
 
 	form->addRow(tr("Client name"), m_clientName);
@@ -601,7 +601,7 @@ QMenu* AudioJack::setupWidget::buildMenu(QToolButton* toolButton, const std::vec
 
 			if (clientName == filteredLMMSClientName)
 			{
-				// Prevent loops by not adding port of the LMMS client to the menu
+				// Prevent loops by not adding port of the HexStudio client to the menu
 				continue;
 			}
 
@@ -652,6 +652,6 @@ QMenu* AudioJack::setupWidget::buildMenu(QToolButton* toolButton, const std::vec
 }
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HAVE_JACK

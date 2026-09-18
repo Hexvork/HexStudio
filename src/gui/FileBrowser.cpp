@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -71,7 +71,7 @@
 #include "Track.h"
 #include "embed.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -813,7 +813,7 @@ void FileBrowserTreeWidget::previewFileItem(FileItem* file)
 		qApp->processEvents(QEventLoop::ExcludeUserInputEvents);
 		if (auto buffer = SampleBuffer::fromFile(fileName))
 		{
-			auto s = new SamplePlayHandle(new lmms::Sample{std::move(buffer)});
+			auto s = new SamplePlayHandle(new HexStudio::Sample{std::move(buffer)});
 			s->setDoneMayReturnTrue(false);
 			newPPH = s;
 		}
@@ -951,7 +951,7 @@ void FileBrowserTreeWidget::handleFile(FileItem * f, InstrumentTrack * it)
 		case FileItem::FileHandling::LoadAsProject:
 			if( getGUI()->mainWindow()->mayChangeProject(true) )
 			{
-				Engine::getSong()->loadProject( f->fullName() );
+				Engine::getSong()->loadProjectOnce( f->fullName() );
 			}
 			break;
 
@@ -1347,4 +1347,4 @@ QString FileItem::defaultFilters()
 }
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

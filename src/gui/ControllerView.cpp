@@ -4,7 +4,7 @@
  * Copyright (c) 2008-2009 Paul Giblock <drfaygo/at/gmail.com>
  * Copyright (c) 2011-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -40,7 +40,7 @@
 #include "MainWindow.h"
 #include "SubWindow.h"
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 
@@ -50,16 +50,22 @@ ControllerView::ControllerView(Controller* model, QWidget* parent)
 	, m_subWindow{nullptr}
 	, m_controllerDlg{nullptr}
 {
+	setObjectName("controllerViewCard");
 	setFrameStyle(QFrame::StyledPanel);
 	setFrameShadow(QFrame::Raised);
 	setFocusPolicy(Qt::StrongFocus);
 
 	auto vBoxLayout = new QVBoxLayout(this);
+	vBoxLayout->setContentsMargins(10, 8, 10, 8);
+	vBoxLayout->setSpacing(6);
 
 	auto hBox = new QHBoxLayout();
+	hBox->setContentsMargins(0, 0, 0, 0);
+	hBox->setSpacing(8);
 	vBoxLayout->addLayout(hBox);
 
 	auto label = new QLabel("<b>" + model->displayName() + "</b>", this);
+	label->setObjectName("controllerTypeLabel");
 	QSizePolicy sizePolicy = label->sizePolicy();
 	sizePolicy.setHorizontalStretch(1);
 	label->setSizePolicy(sizePolicy);
@@ -67,11 +73,13 @@ ControllerView::ControllerView(Controller* model, QWidget* parent)
 	hBox->addWidget(label);
 
 	auto controlsButton = new QPushButton(tr("Controls"), this);
+	controlsButton->setObjectName("controllerControlsButton");
 	connect( controlsButton, SIGNAL(clicked()), SLOT(editControls()));
 
 	hBox->addWidget(controlsButton);
 
 	m_nameLabel = new QLabel(model->name(), this);
+	m_nameLabel->setObjectName("controllerNameLabel");
 	vBoxLayout->addWidget(m_nameLabel);
 
 
@@ -169,4 +177,4 @@ void ControllerView::contextMenuEvent( QContextMenuEvent * )
 }
 
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui

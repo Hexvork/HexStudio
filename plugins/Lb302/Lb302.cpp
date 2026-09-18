@@ -4,7 +4,7 @@
  * Copyright (c) 2006-2008 Paul Giblock <pgib/at/users.sourceforge.net>
  * Copyright (c) 2026 Fawn Sannar <rubiefawn/at/gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * Lb302FilterIIR2 is based on the gsyn filter code by Andy Sloane.
  *
@@ -53,7 +53,7 @@
 //#define LB_24_RES_TRICK
 
 
-namespace lmms
+namespace HexStudio
 {
 
 // Helper to get the phase increment per sample, given a note's frequency and the current sample rate
@@ -776,4 +776,4 @@ void Lb302SynthView::modelChanged()
 
 } // namespace gui
 
-} // namespace lmms
+} // namespace HexStudio

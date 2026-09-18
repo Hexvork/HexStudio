@@ -3,7 +3,7 @@
 
 #include <QDomDocument>
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -20,7 +20,7 @@ public:
 };
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif //LFILEMNG_H
 

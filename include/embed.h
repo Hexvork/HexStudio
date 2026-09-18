@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2009 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -36,7 +36,7 @@
 #include "LmmsCommonMacros.h"
 #endif
 
-namespace lmms {
+namespace HexStudio {
 
 namespace embed {
 
@@ -117,6 +117,6 @@ inline auto getIconPixmap(std::string_view name,
 
 #endif // PLUGIN_NAME
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_EMBED_H

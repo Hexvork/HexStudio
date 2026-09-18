@@ -4,7 +4,7 @@
  * Copyright (c) 2005-2007 Danny McRae <khjklujn/at/yahoo.com>
  * Copyright (c) 2005-2009 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -31,7 +31,7 @@
 #include "Song.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -45,8 +45,8 @@ TempoSyncKnobModel::TempoSyncKnobModel( const float _val, const float _min,
 	m_scale( _scale ),
 	m_custom( _parent )
 {
-	connect( Engine::getSong(), SIGNAL(tempoChanged(lmms::bpm_t)),
-			this, SLOT(calculateTempoSyncTime(lmms::bpm_t)),
+	connect( Engine::getSong(), SIGNAL(tempoChanged(HexStudio::bpm_t)),
+			this, SLOT(calculateTempoSyncTime(HexStudio::bpm_t)),
 			Qt::DirectConnection );
 }
 
@@ -182,4 +182,4 @@ void TempoSyncKnobModel::updateCustom()
 }
 
 
-} // namespace lmms
+} // namespace HexStudio

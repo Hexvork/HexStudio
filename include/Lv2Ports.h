@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2019-2020 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -38,7 +38,7 @@
 #include "PluginIssue.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 class SampleFrame;
@@ -153,7 +153,7 @@ struct VisitablePort : public Base
 
 struct ControlPortBase : public VisitablePort<ControlPortBase, PortBase>
 {
-	//! LMMS models
+	//! HexStudio models
 	//! Always up-to-date, except during runs
 	std::unique_ptr<class AutomatableModel> m_connectedModel;
 
@@ -183,15 +183,15 @@ struct Audio : public VisitablePort<Audio, PortBase>
 {
 	Audio(std::size_t bufferSize, bool isSidechain);
 
-	//! Copy buffer passed by LMMS into our ports
+	//! Copy buffer passed by HexStudio into our ports
 	//! @param channel channel index into each sample frame
 	void copyBuffersFromCore(const SampleFrame* lmmsBuf,
 		unsigned channel, f_cnt_t frames);
-	//! Add buffer passed by LMMS into our ports, and halve the result
+	//! Add buffer passed by HexStudio into our ports, and halve the result
 	//! @param channel channel index into each sample frame
 	void averageWithBuffersFromCore(const SampleFrame* lmmsBuf,
 		unsigned channel, f_cnt_t frames);
-	//! Copy our ports into buffers passed by LMMS
+	//! Copy our ports into buffers passed by HexStudio
 	//! @param channel channel index into each sample frame
 	void copyBuffersToCore(SampleFrame* lmmsBuf,
 		unsigned channel, f_cnt_t frames) const;
@@ -207,7 +207,7 @@ private:
 	bool m_sidechain;
 
 	// the only case when data of m_buffer may be referenced:
-	friend struct lmms::ConnectPortVisitor;
+	friend struct HexStudio::ConnectPortVisitor;
 };
 
 struct AtomSeq : public VisitablePort<AtomSeq, PortBase>
@@ -269,7 +269,7 @@ const Target* dcast(const PortBase* base)
 } // namespace Lv2Ports
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HAVE_LV2
 

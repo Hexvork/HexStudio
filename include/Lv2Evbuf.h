@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2019-2020 Johannes Lorenz <jlsf2013$users.sourceforge.net, $=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -27,7 +27,7 @@
  * Original version: 6f22ee0 from https://github.com/drobilla/jalv.git
  * Minor changes have been done, but no functional changes.
  * Considering this as an "external library", the identifiers do not need to
- * match the LMMS coding conventions.
+ * match the HexStudio coding conventions.
  */
 
 #ifndef LMMS_LV2_EVBUF_H
@@ -40,7 +40,7 @@
 #include <cstdint>
 
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -151,7 +151,7 @@ lv2_evbuf_write(	LV2_Evbuf_Iterator* iter,
 					const uint8_t* data);
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HAVE_LV2
 

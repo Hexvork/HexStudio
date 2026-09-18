@@ -4,7 +4,7 @@
  *
  * Copyright (c) 2004-2013 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -28,7 +28,7 @@
 #include "AudioEngine.h"
 
 
-namespace lmms
+namespace HexStudio
 {
 
 AudioFileWave::AudioFileWave( OutputSettings const & outputSettings,
@@ -131,4 +131,4 @@ void AudioFileWave::finishEncoding()
 	}
 }
 
-} // namespace lmms
+} // namespace HexStudio

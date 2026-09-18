@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2019 Johannes Lorenz <j.git$$$lorenz-ho.me, $$$=@>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -27,7 +27,7 @@
 
 #ifdef LMMS_HAVE_LV2
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -100,7 +100,7 @@ const char *UridMap::unmap(LV2_URID urid)
 }
 
 
-} // namespace lmms
+} // namespace HexStudio
 
 #endif // LMMS_HAVE_LV2
 

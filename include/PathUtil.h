@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2019-2022 Spekular <Spekularr@gmail.com>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -29,7 +29,7 @@
 
 #include <QDir>
 
-namespace lmms::PathUtil
+namespace HexStudio::PathUtil
 {
 	enum class Base { Absolute, ProjectDir, FactoryProjects, FactorySample, UserSample, UserVST, Preset,
 		FactoryPresets, UserLADSPA, DefaultLADSPA, UserSoundfont, DefaultSoundfont, UserGIG, DefaultGIG,
@@ -68,6 +68,6 @@ namespace lmms::PathUtil
 	//! Defaults to an absolute path if all bases fail.
 	QString LMMS_EXPORT toShortestRelative(const QString& input, bool allowLocal = false);
 
-} // namespace lmms::PathUtil
+} // namespace HexStudio::PathUtil
 
 #endif // LMMS_PATHUTIL_H

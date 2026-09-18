@@ -5,7 +5,7 @@
  *
  * Copyright (c) 2006-2009 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -31,7 +31,7 @@
 #include "ConfigManager.h"
 #include "Effect.h"
 
-namespace lmms
+namespace HexStudio
 {
 
 
@@ -98,4 +98,4 @@ void VstSubPluginFeatures::addPluginsFromDir( QStringList* filenames, QString pa
 }
 
 
-} // namespace lmms
+} // namespace HexStudio

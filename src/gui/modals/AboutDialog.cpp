@@ -3,7 +3,7 @@
  *
  * Copyright (c) 2004-2008 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
- * This file is part of LMMS - https://lmms.io
+ * This file is part of HexStudio - https://HexStudio.io
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public
@@ -29,7 +29,7 @@
 #include "versioninfo.h"
 
 
-namespace lmms::gui
+namespace HexStudio::gui
 {
 
 AboutDialog::AboutDialog(QWidget* parent) :
@@ -54,11 +54,10 @@ AboutDialog::AboutDialog(QWidget* parent) :
 	copyrightLabel->setText( copyrightLabel->text().
 					arg( LMMS_PROJECT_COPYRIGHT ) );
 
-	authorLabel->setPlainText( embed::getText( "AUTHORS" ) );
+	authorLabel->setPlainText(QStringLiteral("Hexvork"));
 
 	licenseLabel->setPlainText( embed::getText( "LICENSE.txt" ) );
 
-	involvedLabel->setPlainText( embed::getText( "CONTRIBUTORS" ) );
 }
 
-} // namespace lmms::gui
+} // namespace HexStudio::gui
